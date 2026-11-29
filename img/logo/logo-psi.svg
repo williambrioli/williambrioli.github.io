@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Logo Ψ">
+  <rect width="120" height="120" rx="25" fill="#1E5E7A"/>
+  <circle cx="60" cy="60" r="46.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+  <path fill="#FFFFFF" d="M29.5 29H44.5V50.5C44.5 58 47.5 61.6 52.5 62.6V29H67.5V62.6C72.5 61.6 75.5 58 75.5 50.5V29H90.5V51C90.5 66.5 81.8 75.2 67.5 76.6V90H52.5V76.6C38.2 75.2 29.5 66.5 29.5 51Z"/>
+</svg>
