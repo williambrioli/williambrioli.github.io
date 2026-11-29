@@ -250,6 +250,10 @@ body.is-article .blog-hero small { display: none; }
     min-height: 100%;
   }
 
+  main:not(:has(> .article)) .posts-grid .post-card:first-child img.is-auto-cover {
+    object-position: 100% 50%;
+  }
+
   main:not(:has(> .article)) .posts-grid .post-card:first-child .post-card-body {
     padding: 32px;
     justify-content: center;
@@ -351,6 +355,9 @@ body.is-article .blog-hero small { display: none; }
 
   main:has(> .article) .blog-hero,
   body.is-article .blog-hero { min-height: 0; padding: 18px 20px; }
+
+  main:has(> .article) .blog-hero p,
+  body.is-article .blog-hero p { display: none; }
 
   .posts-grid { grid-template-columns: 1fr; gap: 18px; }
 

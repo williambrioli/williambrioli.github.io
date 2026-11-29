@@ -1057,3 +1057,158 @@
 
   .section-header-row > .btn { width: 100%; }
 }
+
+/* ============================================================
+   COMO POSSO TE AJUDAR — temas, formatos e empresas
+   ============================================================ */
+.tab-panel { grid-template-columns: minmax(0, 1fr); }
+
+.block-title {
+  font-size: 1.3rem;
+  margin: 0 0 20px;
+}
+
+.block-title:not(:first-child) { margin-top: 56px; }
+
+.themes-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.theme-item {
+  display: flex;
+  gap: 14px;
+  padding: 22px 20px 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.theme-item .card-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  margin: 2px 0 0;
+  border-radius: 13px 13px 13px 4px;
+  background: var(--bg);
+}
+
+.theme-item .card-icon svg { width: 21px; height: 21px; }
+
+.theme-item h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.theme-item p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.cards-grid--formats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.tab-intro {
+  max-width: 680px;
+  font-size: 1.06rem;
+  margin-bottom: 28px;
+}
+
+.corp-creds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 20px;
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 0.92rem;
+}
+
+.corp-creds strong { color: var(--ink); }
+
+.corp-creds ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  color: var(--muted);
+}
+
+.corp-creds li { position: relative; padding-left: 14px; }
+
+.corp-creds li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--accent-dark);
+}
+
+/* ============================================================
+   COMO EU TRABALHO (abordagem)
+   ============================================================ */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.approach-item {
+  padding: 30px 28px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.approach-item .card-icon {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--accent);
+}
+
+.approach-item h3 { margin-bottom: 10px; }
+
+.approach-item p { font-size: 0.99rem; line-height: 1.7; }
+
+.approach-note {
+  margin-top: 28px;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.text-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 92, 93, 0.35);
+  text-underline-offset: 4px;
+}
+
+.text-link:hover { text-decoration-color: var(--primary); }
+
+.card-actions--row { align-items: center; gap: 12px 20px; }
+
+.card-actions--row .text-link { font-size: 0.95rem; }
+
+@media (max-width: 1023px) {
+  .themes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .cards-grid--formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .approach-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .themes-grid { grid-template-columns: 1fr; }
+  .theme-item { padding-right: 0; }
+  .cards-grid--formats { grid-template-columns: 1fr; }
+  .card-actions--row .text-link { width: 100%; text-align: center; }
+  .approach-item { padding: 24px 22px; }
+}
