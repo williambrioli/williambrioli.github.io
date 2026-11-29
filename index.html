@@ -108,8 +108,44 @@
     ]
   }
   </script>
+
+  <!-- Fontes e cor do navegador (visual) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="theme-color" content="#F3F6F4">
+  <link rel="preload" as="image" href="https://williambrioli.github.io/img/HEROog.jpg">
 </head>
-<body>
+<body class="page-home">
+
+  <!-- ÍCONES DO SITE (desenhados em SVG — substituem os emojis) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 7c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+      <symbol id="i-swirl" viewBox="0 0 24 24"><path d="M12 12a2 2 0 1 0 2 2 4 4 0 1 0-4-4 6 6 0 1 0 6 6 8 8 0 1 0-8-8"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.8 9.8 0 0 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.8 9.8 0 0 1-6.7-2.7L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4"/><path d="m16.7 13.9.7.7-2.8 2.8"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="m2 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+      <symbol id="i-whats" viewBox="0 0 32 32"><path stroke="none" fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.6.9 5.1 2.3 7.1L4 29l7.1-2.3A12.9 12.9 0 0 0 16 27c6.6 0 12-5.4 12-12S22.6 3 16 3zm6.7 17c-.3.8-1.6 1.5-2.3 1.5-.6 0-1.3.1-2.1-.1-.5-.1-1.1-.4-1.9-.7-3.4-1.5-5.6-4.9-5.8-5.1-.2-.2-1.4-1.8-1.4-3.5s.9-2.5 1.2-2.8c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.8.6.3.7 1 2.3 1 2.5.1.2.1.4 0 .6-.1.2-.2.4-.3.6-.2.2-.3.4-.5.6-.2.2-.3.3-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.2 2.4 1.5 2.7 1.7.3.2.5.1.7-.1.2-.2.8-1 1.1-1.3.2-.3.5-.3.8-.2.3.1 2 .9 2.4 1.1.3.2.6.3.7.4 0 .1 0 .8-.3 1.5z"/></symbol>
+    </defs>
+  </svg>
 
   <!-- CONFIGURAÇÃO DE IMAGENS (mantido) -->
   <script>
@@ -137,255 +173,181 @@
     };
   </script>
 
-  <!-- HERO 2027 — INDEX -->
-<header class="hero" id="hero" role="banner">
-  <div class="hero__img" id="heroImg" aria-hidden="true"></div>
+  <!-- HERO — INDEX -->
+  <header class="hero" id="hero" role="banner">
+    <div class="container hero__inner">
 
-  <div class="hero__overlay">
-    <div class="hero-bottom">
-      <h1 class="hero-title">Psicanálise</h1>
-      <p class="hero-subtitle">Atendimento Clínico | Palestras e Consultorias para Líderes e Equipes</p>
-      
+      <div class="hero__content">
+        <p class="hero-kicker">
+          <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+          Ilha Solteira (SP) e online para todo o Brasil
+        </p>
+
+        <h1 class="hero-title">Psicanálise: um espaço seguro para compreender o que você sente.</h1>
+
+        <p class="hero-subtitle">Atendimento clínico para adultos e casais. Palestras e consultorias para líderes e equipes.</p>
+
+        <div class="hero-ctas">
+          <button class="btn btn-accent wa-btn"
+                  data-btn="psicoterapiaindividual"
+                  data-agenda="/agendaonline.html"
+                  onclick="handleCTA(this)">
+            Agendar consulta online
+          </button>
+          <button class="btn btn-outline" type="button" onclick="openWA('generic')">
+            <svg aria-hidden="true"><use href="#i-whats"/></svg>
+            Conversar pelo WhatsApp
+          </button>
+        </div>
+
+        <ul class="hero-trust">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Atendimento particular e sigiloso</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Sessões presenciais e online</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Segunda a sexta, das 8h às 22h</li>
+        </ul>
+
+        <!-- CRP: aparece aqui automaticamente quando você preencher o "crp" em /js/site-data.js -->
+        <p class="hero-crp" data-crp hidden></p>
+      </div>
+
+      <div class="hero__media">
+        <div class="hero__arch">
+          <div class="hero__img" id="heroImg" role="img" aria-label="William Brioli no consultório"></div>
+        </div>
+        <div class="hero__badge">
+          <strong>22 anos</strong>
+          <span>dedicados ao desenvolvimento humano</span>
+        </div>
+      </div>
+
     </div>
-  </div>
-</header>
+  </header>
 
   <main>
 
     <!-- INTRODUÇÃO -->
     <section id="introducao" class="section">
-  <div class="container">
-    <div class="intro-card">
-      <h2>Você tem se sentido ansioso(a), sobrecarregado(a) e esgotado(a)?</h2>
-      <p>Às vezes a vida pesa, as emoções se confundem e parece difícil organizar pensamentos, sentimentos e decisões.</p>
-      <p>A psicanálise é um espaço seguro para você falar no seu tempo, sem julgamentos, com acolhimento e escuta profissional. Aqui o cuidado começa pelo respeito à sua história e ao seu momento.</p>
-      <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-    <!-- DEPOIMENTOS -->
-<section id="depoimentos" class="section">
-  <div class="container">
-    <div class="section-header">
-      <h2>O que dizem sobre meu trabalho</h2>
-      <p>Avaliações reais de quem já passou pelo processo</p>
-    </div>
-
-    <!-- Container que o google-reviews.js preenche -->
-    <div class="reviews-wrapper">
-      <div class="testimonials-carousel" id="testimonials">
-        <button class="tc-btn tc-prev" aria-label="Anterior">‹</button>
-        <div class="tc-track" aria-live="polite"></div>
-        <button class="tc-btn tc-next" aria-label="Próximo">›</button>
-        <div class="tc-dots"></div>
-      </div>
-    </div>
-
-    <div class="center">
-      <a href="depoimentos.html" class="btn btn-outline">Avalie meu trabalho</a>
-    </div>
-  </div>
-</section>
-
-    
-
-    <!-- COMO TE AJUDO — CARDS (substitui o accordion) -->
-    <section id="comoteajudo" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2>Como te ajudo</h2>
-          <p>Escolha o caminho que faz mais sentido para você neste momento</p>
+        <div class="intro-card">
+          <h2>Você tem se sentido ansioso(a), sobrecarregado(a) e esgotado(a)?</h2>
+          <div class="intro-body">
+            <p>Às vezes a vida pesa, as emoções se confundem e parece difícil organizar pensamentos, sentimentos e decisões.</p>
+            <p>A psicanálise é um espaço seguro para você falar no seu tempo, sem julgamentos, com acolhimento e escuta profissional. Aqui o cuidado começa pelo respeito à sua história e ao seu momento.</p>
+            <div class="card-actions card-actions--row">
+              <button class="btn btn-primary btn-sm wa-btn"
+                      data-btn="psicoterapiaindividual"
+                      data-agenda="/agendaonline.html"
+                      onclick="handleCTA(this)">
+                Consulta Online
+              </button>
+              <button class="btn btn-outline btn-sm wa-btn"
+                      data-btn="consultapresencial"
+                      onclick="openWA('duvidageneric')">
+                Consulta Presencial
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Abas de filtro (simples e funcional) -->
-        <div class="filter-tabs">
-          <button class="filter-tab active" data-filter="clinico">Atendimento Clínico</button>
-          <button class="filter-tab" data-filter="profissional">Empresas e Profissionais</button>
+    <!-- COMO TE AJUDO — CARDS -->
+    <section id="comoteajudo" class="section section--paper">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <h2>Como te ajudo</h2>
+            <p>Escolha o caminho que faz mais sentido para você neste momento</p>
+          </div>
+
+          <!-- Abas de filtro -->
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-tab active" data-filter="clinico">Atendimento Clínico</button>
+            <button class="filter-tab" data-filter="profissional">Empresas e Profissionais</button>
+          </div>
         </div>
 
         <!-- CARDS CLÍNICOS -->
         <div class="cards-grid" id="cards-clinico">
 
-
-<article class="service-card">
-            <div class="card-icon">🧠</div>
+          <article class="service-card">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-wave"/></svg></div>
             <h3>Terapia para Transtorno de Ansiedade</h3>
             <p>Na escuta psicanalítica, a preocupação excessiva e a tensão constante deixam de ser apenas um problema a controlar e passam a ser compreendidas em suas raízes mais profundas, abrindo caminho para você lidar com a angústia de um jeito mais leve.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
-
-
-          
-
           <article class="service-card">
-            <div class="card-icon">🌧️</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-cloud"/></svg></div>
             <h3>Terapia para Depressão</h3>
             <p>A tristeza persistente e a sensação de que nada tem sentido costumam estar ligadas a experiências e sentimentos do passado que ainda não foram bem compreendidos. Em análise, você encontra espaço para entender sua própria história e retomar a vontade de viver.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
-
-
-<article class="service-card">
-            <div class="card-icon">😨</div>
+          <article class="service-card">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-pulse"/></svg></div>
             <h3>Terapia para Transtorno de Pânico</h3>
             <p>As crises de pânico ganham outro sentido quando você tem espaço para falar sobre elas e entender suas origens inconscientes. Esse processo ajuda a recuperar a sensação de segurança e liberdade, buscando a redução gradual dos sintomas.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
-
-          
-
-
- <article class="service-card">
-            <div class="card-icon">🥵</div>
+          <article class="service-card">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-flame"/></svg></div>
             <h3>Terapia para Burnout</h3>
             <p>O esgotamento não é apenas cansaço. Na escuta psicanalítica, compreendemos o que está por trás da exaustão, da pressão e da sensação de não dar mais conta, ajudando você a reconstruir uma relação mais saudável consigo mesmo.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
-          </article>         
-
-
-          
-
-<article class="service-card">
-            <div class="card-icon">🎢</div>
-            <h3>Terapia para Borderline</h3>
-            <p><p>Para quem vive emoções intensas, conflitos nos relacionamentos e dificuldade em lidar com impulsos, a escuta psicanalítica oferece um espaço seguro para compreender esses padrões, desenvolver maior consciência sobre si e encontrar novas formas de lidar com o sofrimento.</p></p>
-            <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
-
-        
+          <article class="service-card">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-swirl"/></svg></div>
+            <h3>Terapia para Borderline</h3>
+            <p>Para quem vive emoções intensas, conflitos nos relacionamentos e dificuldade em lidar com impulsos, a escuta psicanalítica oferece um espaço seguro para compreender esses padrões, desenvolver maior consciência sobre si e encontrar novas formas de lidar com o sofrimento.</p>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
+          </article>
 
           <article class="service-card">
-            <div class="card-icon">🎯</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-target"/></svg></div>
             <h3>Terapia Breve</h3>
             <p>Entre 4 e 12 encontros para trabalhar uma questão específica de forma clara, estratégica e no seu ritmo.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">🫂</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-chat"/></svg></div>
             <h3>Uma Sessão para Clareza e Acolhimento</h3>
             <p>Uma conversa profunda e pontual para organizar uma decisão importante, um conflito ou simplesmente ser ouvido com qualidade.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">👫</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></div>
             <h3>Terapia de Casal</h3>
             <p>Espaço seguro e mediado para o casal se ouvir de verdade, compreender padrões e decidir o futuro com mais clareza e respeito.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
         </div>
@@ -394,94 +356,76 @@
         <div class="cards-grid" id="cards-profissional" style="display:none;">
 
           <article class="service-card">
-            <div class="card-icon">👔</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-compass"/></svg></div>
             <h3>Postura Gerencial e Liderança</h3>
             <p>Consultoria focada em comportamento, tomada de decisão e condução de pessoas para gerar resultado sustentável no dia a dia.</p>
             <button class="btn wa-btn" data-btn="consultor" onclick="handleCTA(this)">Quero saber mais</button>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">🚀</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-flag"/></svg></div>
             <h3>Liderança na Prática</h3>
             <p>Desenvolvimento de líderes a partir da realidade cotidiana da empresa: comunicação, cobrança e condução de equipes.</p>
             <button class="btn wa-btn" data-btn="liderancapratica" onclick="handleCTA(this)">Quero saber mais</button>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">📈</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-trend"/></svg></div>
             <h3>Acompanhamento de Gestores</h3>
             <p>Processo individual ou em grupo para líderes que lidam com pressão, decisões, conflitos e responsabilidade.</p>
             <button class="btn wa-btn" data-btn="acompanhargestores" onclick="handleCTA(this)">Quero saber mais</button>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">🤝</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
             <h3>Alinhamento de Equipes</h3>
             <p>Melhora de comunicação, postura, engajamento e senso de responsabilidade para equipes mais integradas.</p>
             <button class="btn wa-btn" data-btn="alinhamentoorganizacional" onclick="handleCTA(this)">Quero saber mais</button>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">💼</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-briefcase"/></svg></div>
             <h3>Estratégia Comercial e Vendas</h3>
             <p>Estratégias baseadas em comportamento e atitude, não apenas técnicas de venda. Mais previsibilidade e menos desgaste.</p>
             <button class="btn wa-btn" data-btn="estrategiacomercialevendas" onclick="handleCTA(this)">Quero saber mais</button>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">🧑‍💼</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-zap"/></svg></div>
             <h3>Terapia para Empreendedores</h3>
             <p>Espaço clínico específico para quem carrega o próprio negócio e precisa fortalecer o emocional diante da pressão e incerteza.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">🔄</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-refresh"/></svg></div>
             <h3>Orientação e Transição de Carreira</h3>
             <p>Processo psicanalítico para compreender o significado do trabalho e tomar decisões de carreira com mais autonomia emocional.</p>
             <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-</div>
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
+            </div>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">💰</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-coins"/></svg></div>
             <h3>Relação Emocional com o Dinheiro</h3>
             <p>Olhar psicanalítico sobre crenças, medos e padrões que influenciam sua relação com o dinheiro e suas decisões financeiras.</p>
             <button class="btn wa-btn" data-btn="orientacaofinanceira" onclick="handleCTA(this)">Quero este atendimento</button>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">📋</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-clipboard"/></svg></div>
             <h3>Implementador de NR-1</h3>
             <p>Suporte completo para empresas implementarem a NR-1 de forma prática, humana e em conformidade legal.</p>
             <button class="btn wa-btn" data-btn="nr1" onclick="handleCTA(this)">Quero saber mais</button>
           </article>
 
           <article class="service-card">
-            <div class="card-icon">⚖️</div>
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-scale"/></svg></div>
             <h3>Mediação Extrajudicial</h3>
             <p>Resolução de conflitos familiares, empresariais e contratuais de forma rápida, confidencial e sem judicialização.</p>
             <button class="btn wa-btn" data-btn="mediadorextrajudicial" onclick="handleCTA(this)">Quero saber mais</button>
@@ -491,9 +435,46 @@
       </div>
     </section>
 
+    <!-- COMO FUNCIONA (passo a passo do primeiro atendimento) -->
+    <section id="comofunciona" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Como começar</h2>
+          <p>O primeiro passo é simples. Você decide o ritmo.</p>
+        </div>
 
-<!-- SOBRE MIM -->
-    <section id="sobre" class="section">
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Você escolhe um horário</h3>
+            <p>Marque pela agenda online ou mande uma mensagem pelo WhatsApp. Se preferir, tire suas dúvidas antes.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>A primeira conversa</h3>
+            <p>Você fala do seu jeito, no seu tempo. Juntos entendemos o que te trouxe até aqui e como seguir.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>O processo</h3>
+            <p>Sessões de 50 a 60 minutos, geralmente semanais, no consultório em Ilha Solteira ou online, com sigilo.</p>
+          </li>
+        </ol>
+
+        <div class="steps-cta">
+          <button class="btn btn-primary wa-btn"
+                  data-btn="psicoterapiaindividual"
+                  data-agenda="/agendaonline.html"
+                  onclick="handleCTA(this)">
+            Agendar consulta online
+          </button>
+          <a href="/agendaonline.html" class="steps-link">Ver horários disponíveis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MIM -->
+    <section id="sobre" class="section section--paper">
       <div class="container">
         <div class="about-grid">
           <div class="about-content">
@@ -506,10 +487,47 @@
             </div>
             <button id="meConhecaBtn" class="btn btn-outline">Me conheça mais</button>
           </div>
+
+          <aside class="about-aside" aria-label="Formação">
+            <h3>Formação e certificações</h3>
+            <ul class="cred-list">
+              <li>Psicanalista</li>
+              <li>Bacharel em Psicologia — EBWU (Miami, EUA)</li>
+              <li>Master Trainer em Desenvolvimento Humano de Gestores, Líderes e Equipes</li>
+              <li>Pós-graduações em TCC, Neurociência, PNL, Neuropsicopedagogia e Psicopedagogia</li>
+              <li>Analista Comportamental DISC (IGC)</li>
+              <li>Mediação Extrajudicial, Comunicação Não Violenta, Inteligência Emocional e Hipnose Ericksoniana</li>
+            </ul>
+            <!-- CRP: aparece aqui automaticamente quando você preencher o "crp" em /js/site-data.js -->
+            <p class="about-crp" data-crp hidden></p>
+          </aside>
         </div>
       </div>
     </section>
-    
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="section section--ink">
+      <div class="container">
+        <div class="section-header is-centered">
+          <h2>O que dizem sobre meu trabalho</h2>
+          <p>Avaliações reais de quem já passou pelo processo</p>
+        </div>
+
+        <!-- Container que o google-reviews.js preenche -->
+        <div class="reviews-wrapper">
+          <div class="testimonials-carousel" id="testimonials">
+            <button class="tc-btn tc-prev" aria-label="Anterior">‹</button>
+            <div class="tc-track" aria-live="polite"></div>
+            <button class="tc-btn tc-next" aria-label="Próximo">›</button>
+            <div class="tc-dots"></div>
+          </div>
+        </div>
+
+        <div class="center">
+          <a href="depoimentos.html" class="btn btn-ghost-light">Avalie meu trabalho</a>
+        </div>
+      </div>
+    </section>
 
     <!-- CONSULTÓRIO -->
     <section id="consultorio" class="section">
@@ -520,10 +538,35 @@
         </div>
 
         <div class="consultorio-carousel" id="consultorioCarousel">
-          <button class="cc-btn cc-prev">‹</button>
+          <button class="cc-btn cc-prev" aria-label="Foto anterior">‹</button>
           <div class="cc-track"></div>
-          <button class="cc-btn cc-next">›</button>
+          <button class="cc-btn cc-next" aria-label="Próxima foto">›</button>
           <div class="cc-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALESTRAS -->
+    <section id="palestras" class="section section--paper">
+      <div class="container">
+        <div class="palestras-grid">
+          <div class="palestras-carousel" id="palestrasCarousel">
+            <button class="pc-btn pc-prev" aria-label="Foto anterior">‹</button>
+            <div class="pc-track"></div>
+            <button class="pc-btn pc-next" aria-label="Próxima foto">›</button>
+            <div class="pc-dots"></div>
+          </div>
+
+          <div class="palestra-texto">
+            <h2>Palestras e Ações em Saúde Emocional</h2>
+            <div id="palestraResumo">
+              <p>Como Psicanalista, atuo com foco na promoção da saúde emocional e no desenvolvimento humano, levando reflexões e ferramentas práticas para diferentes contextos — sejam clínicos, educacionais ou corporativos.</p>
+            </div>
+            <div class="palestra-actions">
+              <button id="palestraExpandBtn" class="btn btn-outline">Ler mais</button>
+              <button class="btn wa-btn" data-btn="palestras" onclick="openWA('palestrageneric')">Contratar Serviço</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -531,169 +574,123 @@
     <!-- BLOG -->
     <section id="blog" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2>Meu blog</h2>
-          <p>Reflexões sobre psicanálise, comportamento humano, saúde emocional e autoconhecimento</p>
+        <div class="section-header-row">
+          <div class="section-header">
+            <h2>Meu blog</h2>
+            <p>Reflexões sobre psicanálise, comportamento humano, saúde emocional e autoconhecimento</p>
+          </div>
+          <a href="blog.html" class="btn btn-outline">Acessar o Blog</a>
         </div>
         <div id="searchContainer"></div>
-        <div class="center" style="margin-top: 24px;">
-          <a href="blog.html" class="btn">Acessar o Blog</a>
-        </div>
+        <!-- Os 3 artigos mais recentes aparecem aqui automaticamente (posts.json) -->
+        <div id="latestPosts" class="latest-posts"></div>
       </div>
     </section>
 
-    <!-- PALESTRAS -->
-    <section id="palestras" class="section">
+    <!-- DÚVIDAS -->
+    <section id="duvidas" class="section section--paper">
       <div class="container">
-        <div class="section-header">
-          <h2>Palestras e Ações em Saúde Emocional</h2>
-        </div>
-
-        <div class="palestras-carousel" id="palestrasCarousel">
-          <button class="pc-btn pc-prev">‹</button>
-          <div class="pc-track"></div>
-          <button class="pc-btn pc-next">›</button>
-          <div class="pc-dots"></div>
-        </div>
-
-        <div class="palestra-texto">
-          <div id="palestraResumo">
-            <p>Como Psicanalista, atuo com foco na promoção da saúde emocional e no desenvolvimento humano, levando reflexões e ferramentas práticas para diferentes contextos — sejam clínicos, educacionais ou corporativos.</p>
-          </div>
-          <button id="palestraExpandBtn" class="btn btn-outline">Ler mais</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- DÚVIDAS (agora em cards) -->
-    <section id="duvidas" class="section">
-      <div class="container">
-        <div class="section-header">
+        <div class="section-header is-centered">
           <h2>Dúvidas frequentes</h2>
-        
           <p>Escolha o caminho que faz mais sentido para você neste momento</p>
-  
         </div>
 
-        <div class="filter-tabs">
+        <div class="filter-tabs is-centered">
           <button class="filter-tab active" data-faq="clinico">Atendimento Clínico</button>
           <button class="filter-tab" data-faq="profissional">Empresas e Profissionais</button>
         </div>
 
         <div class="faq-grid" id="faq-clinico">
-          <div class="faq-card">
-            <h3>Aceita Plano de Saúde?</h3>
+          <details class="faq-card" open>
+            <summary><h3>Aceita Plano de Saúde?</h3></summary>
             <p>O atendimento é exclusivamente particular. Sem limitações de convênio, sem burocracia e com total liberdade de condução do processo.</p>
-            <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-            </div>
-          </div>
-          <div class="faq-card">
-            <h3>Qual horário de funcionamento?</h3>
+          </details>
+          <details class="faq-card">
+            <summary><h3>Qual horário de funcionamento?</h3></summary>
             <p>Segunda a sexta-feira, das 8h00 às 22h00, com horários flexíveis para se adequar à sua rotina.</p>
-                 <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-            </div>
-          </div>
-          <div class="faq-card">
-            <h3>Como saber se eu preciso de terapia?</h3>
+          </details>
+          <details class="faq-card">
+            <summary><h3>Como saber se eu preciso de terapia?</h3></summary>
             <p>A terapia não é só para crises. É um espaço de cuidado e autoconhecimento. Se existe o desejo de se compreender melhor, já pode ser o caminho.</p>
-                 <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
-            </div>
-          </div>
-          <div class="faq-card">
-            <h3>Como funciona a Terapia?</h3>
+          </details>
+          <details class="faq-card">
+            <summary><h3>Como funciona a Terapia?</h3></summary>
             <p>Sessões de 50 a 60 minutos, geralmente semanais. O principal recurso é a fala, com intervenções que ampliam consciência e possibilitam novas formas de se compreender.</p>
-                 <div class="card-actions">
-  <button class="btn btn-primary btn-sm wa-btn" 
-          data-btn="psicoterapiaindividual" 
-          data-agenda="/agendaonline.html" 
-          onclick="handleCTA(this)">
-    Consulta Online
-  </button>
-  <button class="btn btn-outline btn-sm wa-btn" 
-          data-btn="consultapresencial" 
-          onclick="openWA('duvidageneric')">
-    Consulta Presencial
-  </button>
+          </details>
+          <div class="faq-actions">
+            <p>Ficou alguma dúvida? Fale comigo ou escolha um horário.</p>
+            <div class="card-actions card-actions--row">
+              <button class="btn btn-primary btn-sm wa-btn" data-btn="psicoterapiaindividual" data-agenda="/agendaonline.html" onclick="handleCTA(this)">Consulta Online</button>
+              <button class="btn btn-outline btn-sm wa-btn" data-btn="consultapresencial" onclick="openWA('duvidageneric')">Consulta Presencial</button>
             </div>
           </div>
         </div>
 
         <div class="faq-grid" id="faq-profissional" style="display:none;">
-          <div class="faq-card">
-            <h3>Por que líderes tecnicamente bons têm dificuldade em liderar pessoas?</h3>
+          <details class="faq-card" open>
+            <summary><h3>Por que líderes tecnicamente bons têm dificuldade em liderar pessoas?</h3></summary>
             <p>Porque liderança depende de postura, comunicação, clareza de papéis e responsabilidade emocional — não apenas de conhecimento técnico.</p>
-            <button class="btn wa-btn btn-sm" data-btn="estrategiacomercialevendas" onclick="openWA('duvidageneric')">Tirar dúvida</button>
-          </div>
-          <div class="faq-card">
-            <h3>Por que algumas equipes sabem o que fazer, mas não executam?</h3>
+          </details>
+          <details class="faq-card">
+            <summary><h3>Por que algumas equipes sabem o que fazer, mas não executam?</h3></summary>
             <p>Na maioria dos casos falta clareza, alinhamento, acompanhamento e postura de liderança no dia a dia.</p>
-            <button class="btn wa-btn btn-sm" data-btn="estrategiacomercialevendas" onclick="openWA('duvidageneric')">Tirar dúvida</button>
-          </div>
-          <div class="faq-card">
-            <h3>O que mais impacta os resultados: processo ou comportamento?</h3>
+          </details>
+          <details class="faq-card">
+            <summary><h3>O que mais impacta os resultados: processo ou comportamento?</h3></summary>
             <p>Ambos importam, mas o comportamento sustenta ou sabota qualquer processo. Postura e decisão influenciam diretamente a execução.</p>
-            <button class="btn wa-btn btn-sm" data-btn="estrategiacomercialevendas" onclick="openWA('duvidageneric')">Tirar dúvida</button>
-          </div>
-          <div class="faq-card">
-            <h3>É possível melhorar resultados sem aumentar a pressão?</h3>
+          </details>
+          <details class="faq-card">
+            <summary><h3>É possível melhorar resultados sem aumentar a pressão?</h3></summary>
             <p>Sim. Com clareza de papéis, liderança consistente e alinhamento comportamental a performance tende a melhorar sem pressão excessiva.</p>
-            <button class="btn wa-btn btn-sm" data-btn="estrategiacomercialevendas" onclick="openWA('duvidageneric')">Tirar dúvida</button>
-          </div>
-          <div class="faq-card">
-            <h3>Isso é terapia, consultoria ou treinamento?</h3>
+          </details>
+          <details class="faq-card">
+            <summary><h3>Isso é terapia, consultoria ou treinamento?</h3></summary>
             <p>O foco principal é consultoria aplicada à postura gerencial, liderança e resultado. Conceitos de psicologia usados de forma prática, sem caráter clínico.</p>
+          </details>
+          <details class="faq-card">
+            <summary><h3>Para quem esse trabalho é indicado?</h3></summary>
+            <p>Empresas, líderes, gestores, executivos e empreendedores que desejam melhorar postura, decisão, condução de pessoas e resultados.</p>
+          </details>
+          <div class="faq-actions">
+            <p>Quer conversar sobre a realidade da sua empresa?</p>
             <button class="btn wa-btn btn-sm" data-btn="estrategiacomercialevendas" onclick="openWA('duvidageneric')">Tirar dúvida</button>
           </div>
-          <div class="faq-card">
-            <h3>Para quem esse trabalho é indicado?</h3>
-            <p>Empresas, líderes, gestores, executivos e empreendedores que desejam melhorar postura, decisão, condução de pessoas e resultados.</p>
-            <button class="btn wa-btn btn-sm" data-btn="estrategiacomercialevendas" onclick="openWA('duvidageneric')">Tirar dúvida</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMADA FINAL -->
+    <section class="cta-band" aria-label="Agendar atendimento">
+      <div class="container">
+        <div class="cta-band__inner">
+          <div>
+            <h2>Dar o primeiro passo pode ser mais simples do que parece.</h2>
+            <p>Escolha um horário na agenda online ou mande uma mensagem pelo WhatsApp.</p>
+          </div>
+          <div class="cta-band__actions">
+            <button class="btn btn-accent wa-btn"
+                    data-btn="psicoterapiaindividual"
+                    data-agenda="/agendaonline.html"
+                    onclick="handleCTA(this)">
+              Agendar consulta online
+            </button>
+            <button class="btn btn-ghost-light" type="button" onclick="openWA('generic')">
+              <svg aria-hidden="true"><use href="#i-whats"/></svg>
+              Conversar pelo WhatsApp
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CONTATO / RODAPÉ -->
-<footer id="contato" class="site-footer">
-  <div class="container">
-    <div id="footerContainer">
-      <!-- O JS injeta o .footer-card aqui dentro -->
-    </div>
-  </div>
-</footer>
+    <footer id="contato" class="site-footer">
+      <div class="container">
+        <div id="footerContainer">
+          <!-- O JS (footer-inject.js) monta o rodapé aqui dentro -->
+        </div>
+      </div>
+    </footer>
 
   </main>
 
@@ -716,22 +713,10 @@
       if(timedOut) return;
       clearTimeout(timeout);
       heroImgEl.style.backgroundImage = `url('${imgUrl}')`;
-      heroImgEl.style.backgroundSize = 'cover';
-      heroImgEl.style.backgroundPosition = 'center center';
+      heroImgEl.classList.add('is-loaded');
     };
     img.onerror = function(){ clearTimeout(timeout); applyFallback(); };
     img.src = imgUrl;
-  })();
-
-  /* MENU VISIBILITY (mantido) */
-  (function waitForMenu(){
-    const topMenu = document.getElementById('topMenu');
-    if (!topMenu) return setTimeout(waitForMenu, 100);
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (y > 180) topMenu.classList.add('visible');
-      else if (!topMenu.classList.contains('open')) topMenu.classList.remove('visible');
-    });
   })();
 
   /* SOBRE MIM EXPAND (mantido) */
@@ -770,37 +755,34 @@
         texto.insertAdjacentHTML("beforeend", textoOriginal);
         botao.textContent = "Me conheça mais";
         aberto = false;
+        document.getElementById('sobre').scrollIntoView({ behavior: 'smooth' });
       }
     });
   });
 
-  /* PALESTRAS EXPAND (mantido) */
+  /* PALESTRAS EXPAND (corrigido: "Mostrar menos" não recarrega mais a página) */
   (function(){
     const btn = document.getElementById('palestraExpandBtn');
     const resumo = document.getElementById('palestraResumo');
     if(!btn || !resumo) return;
+    const textoResumo = resumo.innerHTML;
     const textoCompleto = `
       <p>Como Psicanalista Clínico, atuo com foco na promoção da saúde emocional e no desenvolvimento humano, levando reflexões e ferramentas práticas para diferentes contextos — sejam clínicos, educacionais ou corporativos.</p>
       <p>Acredito que a psicanálise e o cuidado emocional não devem ficar restritos ao consultório. Eles também precisam chegar onde as pessoas estão: nas empresas, nas escolas e nas instituições.</p>
       <p>Essas palestras abordam temas como <strong>Setembro Amarelo</strong>, <strong>Janeiro Branco</strong>, <strong>Novembro Azul</strong>, relações humanas, comunicação empática, inteligência emocional e gestão do estresse.</p>
       <p>Também realizo <strong>implementações da NR-1</strong> e palestras para empreendedores, líderes e gestores.</p>
       <p>Cada projeto é planejado conforme a realidade da instituição.</p>
-      <button class="btn wa-btn" data-btn="palestras" onclick="openWA('palestrageneric')"></button>
     `;
     let expanded = false;
     btn.addEventListener('click', () => {
       if (!expanded) {
         resumo.innerHTML = textoCompleto;
-        document.querySelectorAll("[data-btn]").forEach(button => {
-          const key = button.getAttribute("data-btn");
-          if (window.SITE_DATA?.buttons?.[key]) {
-            button.textContent = window.SITE_DATA.buttons[key];
-          }
-        });
         btn.textContent = "Mostrar menos";
         expanded = true;
       } else {
-        location.reload();
+        resumo.innerHTML = textoResumo;
+        btn.textContent = "Ler mais";
+        expanded = false;
       }
     });
   })();
@@ -821,6 +803,8 @@
       if(i===0) slide.classList.add('active');
       const img = document.createElement('img');
       img.src = src;
+      img.alt = 'Consultório em Ilha Solteira – foto ' + (i + 1);
+      img.loading = 'lazy';
       slide.appendChild(img);
       track.appendChild(slide);
       slides.push(slide);
@@ -858,6 +842,8 @@
       if (i === 0) slide.classList.add('active');
       const img = document.createElement('img');
       img.src = src;
+      img.alt = 'Palestra em saúde emocional – foto ' + (i + 1);
+      img.loading = 'lazy';
       slide.appendChild(img);
       track.appendChild(slide);
       slides.push(slide);

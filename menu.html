@@ -1,14 +1,26 @@
-<!-- menu.html -->
-<button id="hamburger" class="hamburger" aria-controls="topMenu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+<!-- menu.html — cabeçalho do site (carregado pelo /js/menu.js em todas as páginas) -->
+<div class="nav-shell">
+  <a class="brand" href="/" aria-label="William Brioli — página inicial">
+    <span class="brand-mark" aria-hidden="true">WB</span>
+    <span class="brand-text">
+      <strong>William Brioli</strong>
+      <small>Psicanálise e Desenvolvimento Humano</small>
+    </span>
+  </a>
 
-<nav class="top-menu" id="topMenu" aria-label="Menu principal">
-  <a href="/#hero">Início</a>
-  <a href="/#sobre">Sobre mim</a>
-  <a href="/#depoimentos">Depoimentos</a>
-  <a href="/#comoteajudo">Como te Ajudo?</a>
-  <a href="/#duvidas">Dúvidas?</a>
-  <a href="/#palestras">Palestras</a>
-  <a href="/#contato">Contato</a>
-  <a href="/blog.html">Blog</a>
-  <a href="/agendaonline.html">Agenda</a>
-</nav>
+  <nav class="top-menu" id="topMenu" aria-label="Menu principal">
+    <a href="/#hero">Início</a>
+    <a href="/#sobre">Sobre mim</a>
+    <a href="/#depoimentos">Depoimentos</a>
+    <a href="/#comoteajudo">Como te Ajudo?</a>
+    <a href="/#duvidas">Dúvidas?</a>
+    <a href="/#palestras">Palestras</a>
+    <a href="/#contato">Contato</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/agendaonline.html" class="nav-cta">Agendar consulta</a>
+  </nav>
+
+  <button id="hamburger" class="hamburger" aria-controls="topMenu" aria-expanded="false" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
