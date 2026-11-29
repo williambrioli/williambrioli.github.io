@@ -217,7 +217,10 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
 // o resto do site continua funcionando normalmente.
 //  • Cabeçalho ganha sombra ao rolar a página
 //  • Menu do celular fecha com a tecla Esc e ao clicar em links
-//  • Mostra o CRP (quando preenchido em /js/site-data.js)
+//  • Registro profissional: com o CRP preenchido em /js/site-data.js,
+//    troca "psicoterapeuta" por "psicólogo", mostra o CRP e o logo Ψ
+//  • Capas ilustradas automáticas para artigos sem imagem própria
+//  • Botão "Agendar" do final dos artigos leva para a agenda
 //  • Barra de progresso de leitura nos artigos
 //  • Cards de artigos clicáveis por inteiro (e com link correto
 //    também dentro das páginas de artigo)
@@ -295,14 +298,212 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
     obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["aria-expanded"] });
   }
 
-  // ---------- CRP ----------
-  function fillCRP() {
-    const crp = window.SITE_DATA && window.SITE_DATA.contact && window.SITE_DATA.contact.crp;
+  // ---------- Registro profissional (CRP) ----------
+  // Sem CRP: o site mostra "psicoterapeuta" e a marca "WB".
+  // Com CRP preenchido em /js/site-data.js: troca para "psicólogo",
+  // mostra "Nome completo · Psicólogo · CRP" e o logo Ψ.
+  function applyProfessionalState() {
+    const c = (window.SITE_DATA && window.SITE_DATA.contact) || {};
+    const crp = (c.crp || "").trim();
     if (!crp) return;
+    const fullName = c.fullName || "William Pavan Brioli";
+    const title = c.titleWithCRP || "Psicólogo";
+    document.body.classList.add("has-crp");
     document.querySelectorAll("[data-crp]").forEach(el => {
-      el.textContent = crp;
+      el.textContent = fullName + " · " + title + " · " + crp;
       el.hidden = false;
     });
+    document.querySelectorAll("[data-prof-title]").forEach(el => {
+      if (el.dataset.profDone) return;
+      const first = (el.textContent || "").trim().charAt(0);
+      el.textContent = first && first === first.toUpperCase() ? title : title.toLowerCase();
+      el.dataset.profDone = "1";
+    });
+    document.querySelectorAll(".brand-mark").forEach(el => {
+      if (el.dataset.logoDone) return;
+      el.innerHTML = '<img src="/img/logo/logo-psi.svg" alt="" width="44" height="44">';
+      el.classList.add("brand-mark--logo");
+      el.dataset.logoDone = "1";
+    });
+  }
+
+  // ---------- Botões de agendamento ----------
+  // Todo pedido de agendamento vai para a página da agenda
+  // (lá a pessoa escolhe presencial ou online).
+  function initBookingButtons() {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("#btnAgendarAtendimento");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = "/agendaonline.html";
+    }, true);
+  }
+
+  // ---------- Capas automáticas do blog ----------
+  // Artigos que usam a foto padrão ganham uma capa ilustrada própria,
+  // nas cores do site, gerada a partir do tema do título.
+  // Se o posts.json tiver uma imagem própria, ela é usada no lugar.
+  const GENERIC_COVER = /HEROog\.jpg|terapiaepsicanalise\.png/i;
+  const isGenericCover = (src) => !src || GENERIC_COVER.test(src);
+
+  function norm(t) {
+    return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
+  function hashStr(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function rng(seed) {
+    let a = seed || 1;
+    return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+
+  const THEMES = [
+    { key: "jung", label: "Psicologia analítica", re: /jung|arquetip|sombra/, bg: "#1D3B53", fg: "#F2C230", soft: "#9FB8CC" },
+    { key: "personalidade", label: "Personalidade", re: /transtorno de personalidade|borderline|histeria|psicose/, bg: "#263238", fg: "#F2C230", soft: "#90A4AE" },
+    { key: "casal", label: "Relacionamentos", re: /casal|amor|parceiro|marido|vinculo|relac|fetiche|solidao|pertencimento/, bg: "#3E2C46", fg: "#F2C230", soft: "#C9B3D1" },
+    { key: "trabalho", label: "Trabalho e liderança", re: /lideran|empresa|trabalho|nr-1|gerencial|startup|corporativ|janeiro branco|setembro amarelo|burnout|scatman|comunicacao nao violenta/, bg: "#E6EEEA", fg: "#1F5C5D", soft: "#9DB8B0", light: true },
+    { key: "financeiro", label: "Vida financeira", re: /financ|dinheiro|orcamento|despesas/, bg: "#EFE7D3", fg: "#0E3335", soft: "#C9B98F", light: true },
+    { key: "ansiedade", label: "Ansiedade", re: /ansiedade|panico|controlar|pior cenario|julgad|mindfulness|atencao plena|estresse/, bg: "#1F5C5D", fg: "#F2C230", soft: "#8FC1B9" },
+    { key: "sentido", label: "Emoções e sentido", re: /depress|tristeza|melancolia|luto|trauma|chorar|morte|sentido|frankl|proposito|emoc|sentimos/, bg: "#34402B", fg: "#F2C230", soft: "#B7C49A" },
+    { key: "psicanalise", label: "Psicanálise", re: /psicanal|narcis|inconsciente|silencio|freud|chave abre/, bg: "#0E3335", fg: "#F2C230", soft: "#7FA6A3" },
+    { key: "terapia", label: "Psicoterapia", re: /terapia|psicoterapia|sessao|terapeuta|tcc|sigilo|hipnose|act/, bg: "#F3F6F4", fg: "#1F5C5D", soft: "#A9C3BD", light: true },
+    { key: "desenvolvimento", label: "Desenvolvimento humano", re: /.*/, bg: "#163F40", fg: "#F2C230", soft: "#86AFA9" }
+  ];
+
+  function themeFor(title) {
+    const t = norm(title);
+    return THEMES.find(th => th.re.test(t));
+  }
+
+  function motif(th, r) {
+    const W = 1200, H = 630, cx = 840 + r() * 120, cy = 315 + (r() - 0.5) * 60;
+    const fg = th.fg, soft = th.soft;
+    let g = "";
+    switch (th.key) {
+      case "psicanalise": { // portas em arco, uma dentro da outra
+        for (let i = 0; i < 6; i++) {
+          const w = 380 - i * 58, h = 470 - i * 64, x = cx - w / 2, y = H - 40 - h;
+          g += `<path d="M${x} ${H - 40}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${H - 40}" fill="none" stroke="${i % 2 ? soft : fg}" stroke-width="${i ? 3 : 5}" opacity="${1 - i * 0.12}"/>`;
+        }
+        g += `<circle cx="${cx}" cy="${H - 150 - r() * 80}" r="9" fill="${fg}"/>`;
+        break;
+      }
+      case "jung": { // mandala com lua (sombra e luz)
+        const R = 220;
+        for (let i = 1; i <= 4; i++) g += `<circle cx="${cx}" cy="${cy}" r="${R * i / 4}" fill="none" stroke="${soft}" stroke-width="2" opacity="${0.35 + i * 0.12}"/>`;
+        const n = 8 + Math.floor(r() * 3) * 4;
+        for (let i = 0; i < n; i++) { const a = i * Math.PI * 2 / n; g += `<line x1="${cx + Math.cos(a) * R * 0.25}" y1="${cy + Math.sin(a) * R * 0.25}" x2="${cx + Math.cos(a) * R}" y2="${cy + Math.sin(a) * R}" stroke="${soft}" stroke-width="1.5" opacity=".6"/>`; }
+        g += `<path d="M${cx} ${cy - R * 0.5}A${R * 0.5} ${R * 0.5} 0 1 0 ${cx} ${cy + R * 0.5}A${R * 0.32} ${R * 0.5} 0 1 1 ${cx} ${cy - R * 0.5}Z" fill="${fg}"/>`;
+        break;
+      }
+      case "casal": { // dois círculos que se cruzam
+        const R = 170 + r() * 30, d = 95 + r() * 40;
+        g += `<circle cx="${cx - d}" cy="${cy}" r="${R}" fill="none" stroke="${fg}" stroke-width="5"/>`;
+        g += `<circle cx="${cx + d}" cy="${cy}" r="${R}" fill="none" stroke="${soft}" stroke-width="5"/>`;
+        g += `<circle cx="${cx}" cy="${cy}" r="10" fill="${fg}"/>`;
+        break;
+      }
+      case "ansiedade": { // ondas
+        const n = 9, amp = 18 + r() * 26;
+        for (let i = 0; i < n; i++) {
+          const y = 120 + i * 48, a = amp * (0.4 + Math.abs(Math.sin(i * 0.8 + r())));
+          let d = `M ${560} ${y}`;
+          for (let x = 560; x <= 1200; x += 40) d += ` Q ${x + 20} ${y + (((x / 40) % 2) ? a : -a)} ${x + 40} ${y}`;
+          g += `<path d="${d}" fill="none" stroke="${i === 4 ? fg : soft}" stroke-width="${i === 4 ? 5 : 2.5}" opacity="${i === 4 ? 1 : 0.6}"/>`;
+        }
+        break;
+      }
+      case "sentido": { // horizonte com sol
+        const y = 420 + r() * 40;
+        g += `<line x1="560" y1="${y}" x2="1200" y2="${y}" stroke="${soft}" stroke-width="2"/>`;
+        g += `<path d="M${cx - 130} ${y}A130 130 0 0 1 ${cx + 130} ${y}Z" fill="${fg}"/>`;
+        for (let i = 1; i <= 3; i++) g += `<path d="M${cx - 130 - i * 50} ${y}A${130 + i * 50} ${130 + i * 50} 0 0 1 ${cx + 130 + i * 50} ${y}" fill="none" stroke="${soft}" stroke-width="2" opacity="${0.8 - i * 0.18}"/>`;
+        for (let i = 0; i < 4; i++) g += `<line x1="${620 + r() * 520}" y1="${y + 40 + i * 30}" x2="${700 + r() * 480}" y2="${y + 40 + i * 30}" stroke="${soft}" stroke-width="2" opacity=".4"/>`;
+        break;
+      }
+      case "personalidade": { // mosaico de arcos
+        const s = 110, x0 = 600, y0 = 95;
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+          const x = x0 + i * s, y = y0 + j * s, rot = Math.floor(r() * 4) * 90, hi = r() < 0.18;
+          g += `<g transform="rotate(${rot} ${x + s / 2} ${y + s / 2})"><path d="M${x} ${y + s}A${s} ${s} 0 0 1 ${x + s} ${y}" fill="none" stroke="${hi ? fg : soft}" stroke-width="${hi ? 5 : 2.5}"/></g>`;
+        }
+        break;
+      }
+      case "trabalho": { // degraus
+        const n = 5, bw = 92;
+        for (let i = 0; i < n; i++) {
+          const h = 70 + i * 62 + r() * 20;
+          g += `<rect x="${640 + i * (bw + 16)}" y="${H - 80 - h}" width="${bw}" height="${h}" rx="10" fill="${i === n - 1 ? fg : soft}" opacity="${i === n - 1 ? 1 : 0.55 + i * 0.08}"/>`;
+        }
+        g += `<circle cx="${640 + (n - 1) * (bw + 16) + bw / 2}" cy="${H - 80 - (70 + (n - 1) * 62) - 70}" r="22" fill="none" stroke="${fg}" stroke-width="5"/>`;
+        break;
+      }
+      case "financeiro": { // moedas empilhadas
+        for (let c = 0; c < 4; c++) {
+          const n = 3 + c * 2 + Math.floor(r() * 2), x = 680 + c * 120;
+          for (let i = 0; i < n; i++) g += `<ellipse cx="${x}" cy="${H - 90 - i * 26}" rx="48" ry="14" fill="${c === 3 && i === n - 1 ? fg : th.bg}" stroke="${c === 3 ? fg : soft}" stroke-width="3"/>`;
+        }
+        break;
+      }
+      case "terapia": { // duas poltronas em arco, frente a frente
+        const y = H - 110, gap = 170 + r() * 40;
+        [[cx - gap, fg], [cx + gap, soft]].forEach(([x, col]) => {
+          g += `<path d="M${x - 95} ${y}V${y - 150}A95 95 0 0 1 ${x + 95} ${y - 150}V${y}" fill="none" stroke="${col}" stroke-width="6"/>`;
+          g += `<line x1="${x - 120}" y1="${y}" x2="${x + 120}" y2="${y}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`;
+        });
+        g += `<circle cx="${cx}" cy="${y - 120}" r="9" fill="${fg}"/><circle cx="${cx - 34}" cy="${y - 120}" r="6" fill="${soft}"/><circle cx="${cx + 34}" cy="${y - 120}" r="6" fill="${soft}"/>`;
+        break;
+      }
+      default: { // espiral de crescimento
+        let d = `M ${cx} ${cy}`, R = 6, a = r() * Math.PI;
+        for (let i = 0; i < 90; i++) { a += 0.22; R *= 1.045; d += ` L ${cx + Math.cos(a) * R} ${cy + Math.sin(a) * R}`; }
+        g += `<path d="${d}" fill="none" stroke="${fg}" stroke-width="4" stroke-linecap="round"/>`;
+        g += `<circle cx="${cx}" cy="${cy}" r="230" fill="none" stroke="${soft}" stroke-width="2" opacity=".5"/>`;
+      }
+    }
+    return g;
+  }
+
+  function coverSVG(title) {
+    const th = themeFor(title);
+    const r = rng(hashStr(title || "x"));
+    const ink = th.light ? "#0E3335" : "#FFFFFF";
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">` +
+      `<rect width="1200" height="630" fill="${th.bg}"/>` +
+      `<circle cx="${980 + r() * 160}" cy="${60 + r() * 80}" r="${260 + r() * 80}" fill="${th.soft}" opacity="${th.light ? 0.18 : 0.08}"/>` +
+      motif(th, r) +
+      `<rect x="72" y="456" width="44" height="52" rx="22" ry="22" fill="none" stroke="${th.fg}" stroke-width="3"/>` +
+      `<text x="72" y="560" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="${ink}">${th.label}</text>` +
+      `<text x="72" y="596" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="${ink}" opacity=".65">William Brioli</text>` +
+      `</svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function coverFor(post) {
+    if (!post) return "";
+    return isGenericCover(post.cover) ? coverSVG(post.title) : post.cover;
+  }
+
+  function initArticleCover() {
+    const img = document.getElementById("articleCover");
+    if (!img) return;
+    const fix = () => {
+      const src = img.getAttribute("src") || "";
+      if (!src || src.startsWith("data:") || !isGenericCover(src)) return;
+      let title = "";
+      try { title = (typeof ARTICLE !== "undefined" && ARTICLE.title) || ""; } catch (e) {}
+      title = title || (document.getElementById("articleTitle")?.textContent || "");
+      img.src = coverSVG(title.trim());
+    };
+    new MutationObserver(fix).observe(img, { attributes: true, attributeFilter: ["src"] });
+    fix();
   }
 
   // ---------- Barra de progresso de leitura ----------
@@ -371,6 +572,12 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
           const t = (card.querySelector("h3")?.textContent || "").trim();
           const post = posts.find(p => (p.title || "").trim() === t);
           const meta = card.querySelector(".post-meta");
+          const img = card.querySelector("img");
+          if (post && img && isGenericCover(post.cover) && !img.src.startsWith("data:")) {
+            img.src = coverSVG(post.title);
+            img.alt = "";
+            img.classList.add("is-auto-cover");
+          }
           if (post && meta && post.date) {
             const d = formatDate(post.date);
             if (d) meta.textContent = d + (post.author ? " • por " + post.author : "");
@@ -437,7 +644,7 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
     if (!posts.length) return;
     box.innerHTML = posts.map(p => `
       <a class="latest-card" href="${escapeHtml(postUrl(p))}">
-        ${p.cover ? `<img src="${escapeHtml(p.cover)}" alt="" loading="lazy">` : ""}
+        <img src="${escapeHtml(coverFor(p))}" alt="" loading="lazy">
         <div class="latest-card__body">
           <time datetime="${escapeHtml(p.date)}">${formatDate(p.date)}</time>
           <h3>${escapeHtml(p.title)}</h3>
@@ -484,11 +691,13 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
     safe(initPostsGrid);
     safe(initLatestPosts);
     safe(initSwipe);
+    safe(initBookingButtons);
+    safe(initArticleCover);
     // O rodapé e o quadro do autor são montados por outros scripts:
     // preenchemos o CRP depois que eles terminam.
-    setTimeout(() => safe(fillCRP), 0);
-    window.addEventListener("load", () => safe(fillCRP));
-    if (window.__menuCarregado) window.__menuCarregado.then(() => safe(initHeaderScroll));
+    setTimeout(() => safe(applyProfessionalState), 0);
+    window.addEventListener("load", () => safe(applyProfessionalState));
+    if (window.__menuCarregado) window.__menuCarregado.then(() => { safe(initHeaderScroll); safe(applyProfessionalState); });
   }
 
   if (document.readyState === "loading") {

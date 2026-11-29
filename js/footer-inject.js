@@ -57,7 +57,7 @@
         const name = cfg && cfg.name ? escapeHtml(cfg.name) : "Nome";
 
         // Título profissional
-        const title = cfg && cfg.title ? escapeHtml(cfg.title) : "";
+        const title = cfg && cfg.title ? cfg.title : ""; // aceita HTML (ex.: <span data-prof-title>)
 
         // Horário de atendimento (aqui é HTML permitido)
         const hoursHTML = cfg && cfg.hoursHTML ? cfg.hoursHTML : "Horário indisponível";
@@ -92,6 +92,7 @@
         const links = [
           ["/#sobre", "Sobre mim"],
           ["/#comoteajudo", "Como te ajudo"],
+          ["/#abordagem", "Como eu trabalho"],
           ["/#palestras", "Palestras"],
           ["/#duvidas", "Dúvidas"],
           ["/blog.html", "Blog"],
@@ -108,7 +109,7 @@
                   <span class="brand-mark" aria-hidden="true">WB</span>
                   <span class="brand-text">
                     <strong>${name}</strong>
-                    <small>Psicanálise e Desenvolvimento Humano</small>
+                    <small>Psicoterapia e Desenvolvimento Humano</small>
                   </span>
                 </a>
                 <p class="footer-title">${title}</p>

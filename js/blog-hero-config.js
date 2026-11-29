@@ -30,15 +30,15 @@ window.BLOG_HERO = {
   // Propriedade "title": título principal do HERO.
   // Ex.: "Blog • Psicanálise, Terapia e Vida Real"
   // Explicação simples: "o nome grande que aparece no topo"
-  title: "Blog",
+  title: "Reflexões",
 
   // Propriedade "subtitle": frase maior que explica sobre o que é o blog.
   // Explicação simples: "uma linha que conta do que o blog fala"
-  subtitle: "Reflexões sobre psicanálise, saúde emocional e desenvolvimento humano",
+  subtitle: "Textos sobre emoções, relacionamentos, psicanálise e Jung para entender melhor o que você vive",
 
   // Propriedade "small": texto menor (observação) abaixo do subtítulo.
   // Explicação simples: "uma frase curtinha que complementa (ex.: 'atualizado')."
-  small: "Atualizado periodicamente"
+  small: "Por William Brioli"
 };
 // Fim do objeto window.BLOG_HERO
 // Quando a página carregar, outro script pode usar:
