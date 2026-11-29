@@ -85,28 +85,67 @@
 
         // --- BLOCO: MONTA O HTML DO RODAPÉ ---
         // Aqui escrevemos dentro do container todo o bloco do card de contato.
+        // Ano atual (para o copyright)
+        const year = new Date().getFullYear();
+
+        // Links do rodapé (mesmos destinos do menu)
+        const links = [
+          ["/#sobre", "Sobre mim"],
+          ["/#comoteajudo", "Como te ajudo"],
+          ["/#palestras", "Palestras"],
+          ["/#duvidas", "Dúvidas"],
+          ["/blog.html", "Blog"],
+          ["/agendaonline.html", "Agenda online"],
+          ["/depoimentos.html", "Avalie meu trabalho"]
+        ];
+
         container.innerHTML = `
           <div class="footer-card">
-            <h2>Contato</h2>
+            <div class="footer-grid">
 
-            <p style="margin:0 0 12px">
-              <strong>${name}</strong><br>
-              ${title}
-            </p>
+              <div class="footer-brand">
+                <a class="brand" href="/" aria-label="${name} — página inicial">
+                  <span class="brand-mark" aria-hidden="true">WB</span>
+                  <span class="brand-text">
+                    <strong>${name}</strong>
+                    <small>Psicanálise e Desenvolvimento Humano</small>
+                  </span>
+                </a>
+                <p class="footer-title">${title}</p>
+                <!-- CRP: preenchido automaticamente a partir do /js/site-data.js -->
+                <p class="footer-crp" data-crp hidden></p>
+              </div>
 
-            <ul class="contact-list">
-              <li><strong>Horário de Atendimento:</strong> ${hoursHTML}</li>
-              ${phoneBlock}
-            </ul>
+              <div class="footer-col">
+                <h2>Contato</h2>
+                <ul class="contact-list">
+                  <li><strong>Horário de Atendimento:</strong> ${hoursHTML}</li>
+                  ${phoneBlock}
+                  <li><strong>Atendimento:</strong> presencial em Ilha Solteira (SP) e online para todo o Brasil</li>
+                </ul>
+                <p>
+                  <a class="btn"
+                     id="btnContact"
+                     href="${phoneHref}"
+                     data-wa-msg="${escapeHtmlAttr(contactButtonWA)}">
+                     ${contactButtonText}
+                  </a>
+                </p>
+              </div>
 
-            <p style="margin-top:12px">
-              <a class="btn" 
-                 id="btnContact" 
-                 href="${phoneHref}" 
-                 data-wa-msg="${escapeHtmlAttr(contactButtonWA)}">
-                 ${contactButtonText}
-              </a>
-            </p>
+              <div class="footer-col">
+                <h3>Navegação</h3>
+                <ul class="footer-links">
+                  ${links.map(l => `<li><a href="${l[0]}">${l[1]}</a></li>`).join("")}
+                </ul>
+              </div>
+
+            </div>
+
+            <div class="footer-bottom">
+              <p>© ${year} ${name}. Todos os direitos reservados.</p>
+              <p>Este site não oferece atendimento de emergência. Em crise, ligue <strong>188</strong> (CVV) ou <strong>192</strong> (SAMU).</p>
+            </div>
           </div>
         `;
 

@@ -19,6 +19,7 @@ window.SITE_DATA = { // Cria um objeto global chamado SITE_DATA no objeto window
     phoneDisplay: "", // Texto para exibir o telefone (visível para o usuário). Está vazio aqui — preencha se quiser mostrar o número.
     phoneHref: "", // Valor para usar em links (ex: "tel:+5511999999999"). Está vazio — preencha para tornar o telefone clicável.
     contactButtonText: "Enviar mensagem", // Texto do botão principal de contato (o que o usuário verá).
+    // crp: "CRP 06/000000", // ← QUANDO SAIR SEU REGISTRO: apague as duas barras do início desta linha e coloque o número. Ele aparece sozinho no topo do site, em "Sobre mim", no rodapé e no quadro do autor dos artigos.
     contactButtonWA: "generic" // Configuração relacionada ao botão WhatsApp (ex.: tipo de botão). Aqui está como "generic".
   }, // Fim do bloco "contact"
 
