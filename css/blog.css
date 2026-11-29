@@ -1,635 +1,358 @@
 /* ============================================================
-   HERO DO BLOG — VERSÃO LIMPA (compatível com o HTML atual)
+   BLOG.CSS — Página do blog e lista de artigos
+   (também carregado em todas as páginas de artigo)
+   ------------------------------------------------------------
+   IDs e classes usados pelos scripts (NÃO renomear):
+   .blog-hero, #heroTitle, #heroSubtitle, #heroSmall,
+   #postsGrid, .post-card, .post-card-body, .post-meta,
+   .post-excerpt, .post-card-footer, #postsMessage,
+   #postModalBackdrop e demais .modal-*
    ============================================================ */
 
+/* ---------- Topo do blog ---------- */
 .blog-hero-wrap {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  overflow: hidden;
+  padding: clamp(16px, 3vw, 32px) 0 0;
 }
 
 .blog-hero {
   position: relative;
-  width: 100%;
-  min-height: 420px;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  color: #fff;
-  border-radius: 0;
+  min-height: clamp(260px, 34vw, 380px);
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: 28px;
   overflow: hidden;
-  padding: 40px 24px 48px;
+  background-color: var(--ink);
+  background-size: cover;
+  background-position: 70% 35%;
+  color: #fff;
 }
 
-/* Gradiente suave por cima da imagem (sem criar quadrado) */
+/* Véu escuro: a foto aparece à direita, o texto fica legível à esquerda */
 .blog-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(8, 22, 22, 0.78) 0%,
-    rgba(8, 22, 22, 0.35) 45%,
-    transparent 80%
-  );
-  z-index: 1;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(14, 51, 53, 0.97) 0%, rgba(14, 51, 53, 0.9) 38%, rgba(14, 51, 53, 0.45) 72%, rgba(14, 51, 53, 0.25) 100%);
+}
+
+.blog-hero::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  top: 22%;
+  width: 180px;
+  height: 230px;
+  border: 2px solid rgba(242, 194, 48, 0.5);
+  border-radius: 999px 999px 0 0;
+  border-bottom: 0;
+  z-index: -1;
   pointer-events: none;
 }
 
-/* Textos ficam acima do gradiente */
-.blog-hero h1,
-.blog-hero p,
-.blog-hero small {
-  position: relative;
-  z-index: 2;
-}
-
 .blog-hero h1 {
-  margin: 0 0 8px;
-  font-size: clamp(1.9rem, 5vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.15;
   color: #fff;
-  text-shadow: 0 2px 16px rgba(0,0,0,0.3);
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1;
+  margin: 0 0 14px;
 }
 
 .blog-hero p {
-  margin: 0 0 10px;
-  font-size: 1.05rem;
-  color: rgba(255,255,255,0.9);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
   max-width: 520px;
-  line-height: 1.45;
+  margin: 0 0 6px;
 }
 
 .blog-hero small {
-  display: inline-block !important;
-  width: auto !important;
-  max-width: max-content;
-  margin-top: 8px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  font-size: 0.82rem;
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.9rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
-  white-space: nowrap;
 }
 
-/* Desktop */
-@media (min-width: 900px) {
-  .blog-hero {
-    max-width: var(--max-width);
-    margin: 24px auto 0;
-    border-radius: 28px;
-    min-height: 480px;
-    padding: 48px 48px 56px;
-    box-shadow: var(--shadow-md);
-  }
+/* Nas páginas de artigo o topo fica compacto (o foco é a leitura) */
+main:has(> .article) .blog-hero,
+body.is-article .blog-hero {
+  min-height: 0;
+  padding: 22px 28px;
+  border-radius: 20px;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
 }
 
-/* Mobile */
-@media (max-width: 899px) {
-  .blog-hero {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
-    min-height: 380px;
-    border-radius: 0;
-    padding: 32px 20px 40px;
-  }
+main:has(> .article) .blog-hero::after,
+body.is-article .blog-hero::after { display: none; }
 
-  .blog-hero h1 {
-    font-size: 1.7rem;
-  }
-
-  .blog-hero p {
-    font-size: 0.95rem;
-  }
-
-  .blog-hero small {
-    font-size: 0.78rem;
-  }
+main:has(> .article) .blog-hero::before,
+body.is-article .blog-hero::before {
+  background: linear-gradient(90deg, rgba(14, 51, 53, 0.97) 0%, rgba(14, 51, 53, 0.9) 60%, rgba(14, 51, 53, 0.7) 100%);
 }
 
-@media (max-width: 600px) {
-  .blog-hero {
-    min-height: 340px;
-    padding: 28px 18px 36px;
-  }
-
-  .blog-hero h1 {
-    font-size: 1.55rem;
-  }
-
-  .blog-hero p {
-    font-size: 0.9rem;
-  }
+main:has(> .article) .blog-hero h1,
+body.is-article .blog-hero h1 {
+  font-size: 1.5rem;
+  margin: 0;
 }
 
-/* ==========================
-   INTRODUÇÃO DO BLOG
-   ========================== */
-.blog-intro-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  padding: 36px 32px;
-  line-height: 1.7;
-  font-size: 1.05rem;
-  color: var(--muted);
-  margin-bottom: 40px;
-  max-width: 860px;
-  margin-left: auto;
-  margin-right: auto;
+main:has(> .article) .blog-hero p,
+body.is-article .blog-hero p {
+  font-size: 1rem;
+  margin: 0;
 }
 
-.blog-intro-card h3,
-.blog-intro-card h4 {
-  color: var(--primary-dark);
-  margin-top: 0;
-  margin-bottom: 12px;
-}
+main:has(> .article) .blog-hero small,
+body.is-article .blog-hero small { display: none; }
 
-/* ==========================
-   GRID DE POSTS
-   ========================== */
+/* ---------- Lista de artigos ---------- */
 .blog-section {
-  margin-top: 32px;
+  padding: clamp(40px, 6vw, 72px) 0 clamp(64px, 8vw, 96px);
 }
 
 .blog-section h2 {
-  margin: 0 0 28px;
-  font-size: clamp(1.6rem, 3vw, 2rem);
-  color: var(--primary-dark);
-  text-align: center;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin-bottom: 28px;
 }
 
 .posts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-/* Card do post */
-.post-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  overflow: hidden;
+.posts-grid .post-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  transition: var(--transition);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow .3s var(--ease), transform .3s var(--ease), border-color .3s ease;
 }
 
-.post-card:hover {
-  transform: translateY(-6px);
+.posts-grid .post-card:hover {
+  transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(31, 92, 93, 0.2);
+  border-color: transparent;
 }
 
-.post-card img {
+.posts-grid .post-card img {
   width: 100%;
-  height: 180px;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 0;
+  background: var(--primary-light);
+  transition: transform .6s var(--ease);
 }
+
+.posts-grid .post-card:hover img { transform: scale(1.03); }
 
 .post-card-body {
-  padding: 22px 20px 20px;
+  position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
+  padding: 22px 24px 24px;
+  background: var(--card);
 }
 
 .post-tag {
-  display: inline-block;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  align-self: flex-start;
+  margin-bottom: 10px;
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--primary-light);
-  color: var(--primary-dark);
+  color: var(--primary);
+  font-size: 0.8rem;
   font-weight: 600;
-  margin-bottom: 12px;
 }
 
-.post-card h3 {
-  margin: 0 0 8px;
-  font-size: 1.15rem;
-  color: var(--primary-dark);
-  line-height: 1.3;
+.posts-grid .post-card h3 {
+  order: 1;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  color: var(--ink);
+  transition: color .25s ease;
 }
+
+.posts-grid .post-card:hover h3 { color: var(--primary); }
 
 .post-meta {
-  font-size: 0.8rem;
+  order: 0;
+  font-size: 0.85rem;
   color: var(--muted);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .post-excerpt {
-  font-size: 0.95rem;
+  order: 2;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--muted);
-  line-height: 1.55;
-  margin-bottom: 16px;
-  flex: 1;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .post-card-footer {
+  order: 3;
   margin-top: auto;
 }
 
-.post-card .btn {
-  width: 100%;
-  margin: 0;
-  text-align: center;
+/* O botão do card vira um link discreto — o card inteiro é clicável */
+.posts-grid .post-card .btn {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--primary) !important;
+  font-size: 0.93rem;
+  font-weight: 600;
+  border: 0;
+  transform: none;
 }
 
-/* Estado vazio */
+.posts-grid .post-card .btn::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .25s ease;
+}
+
+.posts-grid .post-card:hover .btn::after { transform: translateX(4px) rotate(45deg); }
+
+/* Destaque: o artigo mais recente ocupa duas colunas no computador (só na página do blog) */
+@media (min-width: 1024px) {
+  main:not(:has(> .article)) .posts-grid .post-card:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+    flex-direction: row;
+  }
+
+  main:not(:has(> .article)) .posts-grid .post-card:first-child img {
+    width: 54%;
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  main:not(:has(> .article)) .posts-grid .post-card:first-child .post-card-body {
+    padding: 32px;
+    justify-content: center;
+  }
+
+  main:not(:has(> .article)) .posts-grid .post-card:first-child h3 {
+    font-size: 1.65rem;
+    line-height: 1.25;
+  }
+
+  main:not(:has(> .article)) .posts-grid .post-card:first-child .post-excerpt { -webkit-line-clamp: 5; }
+}
+
 .posts-empty {
-  font-size: 0.95rem;
-  color: var(--muted);
-  padding: 24px;
-  background: var(--card);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  padding: 32px;
   text-align: center;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
 }
 
-/* ==========================
-   MODAL DE LEITURA
-   ========================== */
+/* Botões "carregar mais" / "ver todos" (criados pelo menu.js) */
+.posts-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* ---------- Modal de leitura (mantido) ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(10, 25, 25, 0.55);
+  z-index: 2000;
   display: none;
   align-items: center;
   justify-content: center;
-  z-index: 2000;
-  padding: 20px;
+  padding: 16px;
+  background: rgba(14, 51, 53, 0.6);
+  backdrop-filter: blur(6px);
 }
 
-.modal-backdrop.open {
-  display: flex;
-}
+.modal-backdrop.open { display: flex; }
 
 .modal {
-  background: var(--card);
-  max-width: 860px;
-  width: 100%;
+  position: relative;
+  width: min(760px, 100%);
   max-height: 90vh;
   overflow-y: auto;
-  border-radius: var(--radius);
+  padding: 36px;
+  background: var(--card);
+  border-radius: 24px;
   box-shadow: var(--shadow-lg);
-  padding: 36px 32px 28px;
-  position: relative;
-  border: 1px solid var(--border);
 }
 
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 18px;
-  border: none;
-  background: transparent;
-  font-size: 24px;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 22px;
   cursor: pointer;
-  color: var(--muted);
-  transition: var(--transition);
 }
 
-.modal-close:hover {
-  color: var(--primary-dark);
+.modal-close:hover { background: var(--accent); }
+
+.modal-header h2 { font-size: 1.8rem; margin-right: 40px; }
+.modal-header .post-meta { margin-bottom: 18px; }
+.modal-cover img { width: 100%; border-radius: 16px; margin-bottom: 20px; }
+.modal-content p { margin-bottom: 14px; line-height: 1.75; }
+.modal-content h2, .modal-content h3, .modal-content h4 { margin: 24px 0 10px; }
+.modal-footer { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1023px) {
+  .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.modal-header {
-  margin-bottom: 16px;
-  padding-right: 40px;
-}
+@media (max-width: 640px) {
+  .blog-hero-wrap .container { padding: 0 12px; }
 
-.modal-header h2 {
-  margin: 0 0 6px;
-  font-size: 1.5rem;
-  color: var(--primary-dark);
-  line-height: 1.3;
-}
-
-.modal-header .post-meta {
-  margin-bottom: 0;
-}
-
-.modal-cover {
-  margin: 16px 0 20px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.modal-content {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: var(--muted);
-}
-
-.modal-content h2,
-.modal-content h3,
-.modal-content h4 {
-  margin-top: 28px;
-  margin-bottom: 10px;
-  color: var(--primary-dark);
-}
-
-.modal-content p {
-  margin: 0 0 14px;
-}
-
-.modal-footer {
-  margin-top: 28px;
-  border-top: 1px solid var(--border);
-  padding-top: 18px;
-  display: flex;
-  justify-content: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.modal-footer .btn {
-  margin: 0;
-}
-
-/* ==========================
-   RODAPÉ DO BLOG
-   ========================== */
-footer.site-footer {
-  padding: 48px 0 64px;
-}
-
-.footer-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 40px 36px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-.footer-card h2 {
-  margin: 0 0 16px;
-  font-size: 1.5rem;
-  color: var(--primary-dark);
-  text-align: center;
-}
-
-.contact-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-
-.contact-list li {
-  margin-bottom: 8px;
-}
-
-/* ==========================
-   RESPONSIVO
-   ========================== */
-@media (max-width: 768px) {
-  .blog-intro-card {
-    padding: 28px 22px;
+  .blog-hero {
+    border-radius: 22px;
+    padding: 28px 24px;
+    min-height: 300px;
+    background-position: 30% 30%;
   }
-  .modal {
-    padding: 28px 20px 24px;
+
+  .blog-hero::before {
+    background: linear-gradient(0deg, rgba(14, 51, 53, 0.98) 0%, rgba(14, 51, 53, 0.82) 50%, rgba(14, 51, 53, 0.35) 100%);
   }
-  .footer-card {
-    padding: 32px 24px;
-  }
-}
 
+  .blog-hero::after { display: none; }
 
+  main:has(> .article) .blog-hero,
+  body.is-article .blog-hero { min-height: 0; padding: 18px 20px; }
 
-/* ===== RODAPÉ – evita card duplo ===== */
-.site-footer .container {
-  display: flex;
-  justify-content: center;
-}
+  .posts-grid { grid-template-columns: 1fr; gap: 18px; }
 
-#footerContainer {
-  width: 100%;
-  max-width: 1200px;
-}
-
-.footer-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 40px 36px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  width: 100%;
-}
-
-/* Remove qualquer fundo extra que possa estar vindo de outro lugar */
-.site-footer {
-  background: transparent !important;
-}
-
-
-
-/* ===== Botão Agendar – hover correto ===== */
-.modal-footer .btn,
-.article-actions .btn,
-.btn.wa-btn {
-  background: var(--primary) !important;
-  color: #fff !important;
-  border: none !important;
-}
-
-.modal-footer .btn:hover,
-.article-actions .btn:hover,
-.btn.wa-btn:hover {
-  background: var(--primary-dark) !important;
-  color: #fff !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(31, 92, 93, 0.3);
-}
-
-
-
-
-
-/* ============================================================
-   TIPOGRAFIA DOS ARTIGOS – VERSÃO CORRIGIDA
-   ============================================================ */
-
-/* Título principal do artigo (h1) */
-.article-title,
-.modal-header h2,
-article h1,
-.article-content h1 {
-  font-size: 1.75rem !important;
-  line-height: 1.3 !important;
-  margin-bottom: 10px !important;
-  color: var(--primary-dark) !important;
-  font-weight: 700 !important;
-}
-
-/* Subtítulos h2 */
-.modal-content h2,
-.article-content h2,
-article h2 {
-  font-size: 1.3rem !important;
-  line-height: 1.35 !important;
-  margin-top: 32px !important;
-  margin-bottom: 12px !important;
-  color: var(--primary-dark) !important;
-  font-weight: 700 !important;
-}
-
-/* Subtítulos h3 */
-.modal-content h3,
-.article-content h3,
-article h3 {
-  font-size: 1.15rem !important;
-  line-height: 1.4 !important;
-  margin-top: 26px !important;
-  margin-bottom: 10px !important;
-  color: var(--primary-dark) !important;
-  font-weight: 600 !important;
-}
-
-/* Subtítulos h4 */
-.modal-content h4,
-.article-content h4,
-article h4 {
-  font-size: 1.05rem !important;
-  margin-top: 22px !important;
-  margin-bottom: 8px !important;
-}
-
-/* Parágrafos com melhor espaçamento */
-.modal-content p,
-.article-content p,
-article p {
-  font-size: 1.02rem !important;
-  line-height: 1.7 !important;
-  margin-bottom: 16px !important;
-  color: var(--muted) !important;
-}
-
-/* Meta (data + autor) */
-.article-meta,
-.post-meta {
-  font-size: 0.88rem !important;
-  color: var(--muted) !important;
-  margin-bottom: 20px !important;
-}
-
-
-
-
-
-
-/* ===== Esconde a imagem dos cards de artigo ===== */
-.post-card img {
-  display: none !important;
-}
-
-/* Opcional: se quiser um pouco mais de espaço no topo do card depois de esconder a imagem */
-.post-card {
-  padding-top: 8px;
-}
-
-
-/* ============================================================
-   CORREÇÕES FINAIS FORTES – BLOG
-   ============================================================ */
-
-/* 1. BOTÃO NÃO FICA BRANCO NO HOVER */
-.btn,
-.btn.wa-btn,
-.modal-footer .btn,
-.article-actions .btn,
-a.btn,
-button.btn {
-  background-color: var(--primary) !important;
-  color: #ffffff !important;
-  border: none !important;
-}
-
-.btn:hover,
-.btn.wa-btn:hover,
-.modal-footer .btn:hover,
-.article-actions .btn:hover,
-a.btn:hover,
-button.btn:hover {
-  background-color: var(--primary-dark) !important;
-  color: #ffffff !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(31, 92, 93, 0.3) !important;
-}
-
-/* 2. RODAPÉ – remove o segundo fundo branco */
-.site-footer {
-  background: transparent !important;
-  padding: 40px 0 60px !important;
-}
-
-.site-footer .container {
-  max-width: 1200px !important;
-  margin: 0 auto !important;
-  padding: 0 20px !important;
-  background: transparent !important;
-}
-
-#footerContainer {
-  background: transparent !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-.footer-card {
-  background: #ffffff !important;
-  border-radius: 20px !important;
-  padding: 40px 36px !important;
-  box-shadow: 0 8px 30px rgba(31, 92, 93, 0.08) !important;
-  border: 1px solid var(--border) !important;
-  max-width: 100% !important;
-  margin: 0 auto !important;
-}
-
-/* 3. Conteúdo do artigo ocupa melhor a área */
-.article-content,
-.modal-content,
-.article-body {
-  max-width: 780px !important;
-  margin: 0 auto !important;
-  padding: 0 10px !important;
-}
-
-/* Título e subtítulos mais equilibrados */
-.article-content h1,
-.modal-header h2 {
-  font-size: 1.7rem !important;
-  line-height: 1.3 !important;
-}
-
-.article-content h2,
-.modal-content h2 {
-  font-size: 1.28rem !important;
-  margin-top: 30px !important;
-}
-
-.article-content h3,
-.modal-content h3 {
-  font-size: 1.12rem !important;
+  .modal { padding: 28px 20px; }
 }

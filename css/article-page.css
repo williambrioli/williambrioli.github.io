@@ -1,146 +1,364 @@
 /* ============================================================
-   CABEÇALHO GERAL: O que este arquivo faz no site
+   ARTICLE-PAGE.CSS — Página de cada artigo (/artigos/*.html)
    ------------------------------------------------------------
-   Este arquivo contém estilos (visual) para a página de artigo
-   individual. Ele define como o cartão do post, título, meta
-   (data/autor), imagem de capa e o botão ao final do artigo
-   devem aparecer. Os comentários explicam cada linha como se
-   fosse para uma criança entender — não alterei nenhuma regra.
+   Foco total na leitura: coluna confortável, fonte serifada,
+   espaçamento generoso e chamadas claras no final.
+   IDs usados pelos scripts (NÃO renomear):
+   #articleCover, #articleTitle, #articleMeta, #articleContent,
+   #authorBio, #btnAgendarAtendimento, .artigos-relacionados-inline
    ============================================================ */
 
+.article {
+  padding: clamp(28px, 5vw, 56px) 0 0;
+}
 
-/* ==========================
-   INÍCIO DO BLOCO: AJUSTE VISUAL DO ARTIGO INDIVIDUAL
-   ========================== */
-
-/* seleciona o elemento com classe "post-card" dentro de "article" */
 .article .post-card {
-  /* define a cor de fundo do cartão usando a variável --card */
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 6vw, 72px) clamp(32px, 5vw, 56px);
   background: var(--card);
-  /* arredonda os cantos do cartão usando a variável --radius */
-  border-radius: var(--radius);
-  /* cria sombra sob o cartão para parecer elevado (x y blur cor) */
-  box-shadow: 0 6px 18px rgba(30, 30, 30, 0.06);
-  /* espaço interno (topo/baixo e esquerda/direita) dentro do cartão */
-  padding: 32px 28px;
-  /* distância do topo em relação ao elemento anterior */
-  margin-top: 32px;
-  /* altura da linha do texto (espaçamento entre linhas) */
-  line-height: 1.7;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
 }
 
-/* seleciona o elemento <h1> dentro de .article .post-card (título do artigo) */
+/* Título e data aparecem antes da capa */
 .article .post-card h1 {
-  /* cor do texto do título usando a variável --primary-700 */
-  color: var(--primary-700);
-  /* tamanho da fonte do título em pixels */
-  font-size: 28px;
-  /* distância abaixo do título para o próximo elemento */
-  margin-bottom: 12px;
+  order: 1;
+  font-size: clamp(2rem, 4.6vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  margin: 0 0 16px;
 }
 
-/* seleciona o elemento com classe "article-meta" dentro do post-card (data/autor) */
 .article .post-card .article-meta {
-  /* define o tamanho da fonte do texto meta (ex.: data, autor) */
-  font-size: 14px;
-  /* cor do texto do meta (cinza escuro) */
-  color: #555;
-  /* espaço abaixo do bloco meta para o próximo elemento */
-  margin-bottom: 20px;
+  order: 2;
+  font-size: 0.93rem;
+  color: var(--muted);
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
 }
 
-/* seleciona imagens com a classe "article-cover" dentro do post-card */
 .article .post-card img.article-cover {
-  /* arredonda os cantos da imagem usando a mesma variável --radius */
-  border-radius: var(--radius);
-  /* espaço abaixo da imagem antes do próximo conteúdo */
-  margin-bottom: 24px;
+  order: 3;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 20px;
+  margin: 0 0 36px;
+  background: var(--primary-light);
 }
 
+#articleContent { order: 4; }
+.article-footer { order: 5; }
 
-/* =================================================================
-   AJUSTE VISUAL DOS LINKS DE ARTIGOS INLINE ABAIXO DE REFERENCIAS
-   ================================================================= */
-
-.artigos-relacionados-inline {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  background: #f9fafb;
-  border-left: 4px solid #1a7f64;
-  border-radius: 8px;
+/* ---------- Texto do artigo ---------- */
+#articleContent {
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 1.5vw, 1.18rem);
+  line-height: 1.85;
+  color: #24393A;
 }
 
-.artigos-relacionados-inline .rel-title {
+#articleContent > p,
+#articleContent > ul,
+#articleContent > ol,
+#articleContent > blockquote {
+  max-width: 68ch;
+}
+
+#articleContent p {
+  color: #24393A;
+  margin: 0 0 1.25em;
+}
+
+/* Primeira frase com mais presença */
+#articleContent > p:first-of-type {
+  font-size: 1.12em;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+#articleContent h2 {
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+  line-height: 1.25;
+  margin: 2.1em 0 0.7em;
+  color: var(--ink);
+}
+
+#articleContent h3 {
+  font-size: clamp(1.2rem, 2vw, 1.35rem);
+  margin: 1.8em 0 0.6em;
+}
+
+#articleContent h4 {
   font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  color: #1a7f64;
+  margin: 1.5em 0 0.5em;
+}
+
+#articleContent ul,
+#articleContent ol {
+  margin: 0 0 1.4em;
+  padding-left: 1.4em;
+}
+
+#articleContent li {
+  margin-bottom: 0.55em;
+  padding-left: 0.2em;
+}
+
+#articleContent li::marker { color: var(--accent-dark); }
+
+#articleContent strong { color: var(--ink); font-weight: 600; }
+
+#articleContent a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 92, 93, 0.35);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+#articleContent a:hover { text-decoration-color: var(--primary); }
+
+#articleContent blockquote {
+  margin: 2em 0;
+  padding: 4px 0 4px 24px;
+  border-left: 3px solid var(--accent);
+  font-size: 1.12em;
+  font-style: italic;
+  color: var(--ink);
+}
+
+#articleContent img {
+  border-radius: 16px;
+  margin: 1.6em 0;
+}
+
+#articleContent table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+
+#articleContent th,
+#articleContent td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+#articleContent hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 2.5em 0;
+}
+
+/* ---------- Sobre o autor (author-bio.js) ---------- */
+#authorBio {
+  margin-top: 3em;
+  font-family: var(--font-sans);
+}
+
+.author-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 24px;
+  padding: 30px;
+  border-radius: 22px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.author-card__photo {
+  width: 96px;
+  height: 116px;
+  border-radius: 999px 999px 16px 16px;
+  background: var(--primary-dark) url("/img/HEROog.jpg") 42% 30% / auto 150% no-repeat;
+}
+
+#articleContent .author-card h2 {
+  font-size: 1.3rem;
+  margin: 0 0 10px;
+}
+
+#articleContent .author-card p {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 12px;
+  max-width: none;
+}
+
+#articleContent .author-card p:first-of-type {
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+#articleContent .author-card .author-card__quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink);
+}
+
+.author-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#articleContent .author-card__actions a {
+  text-decoration: none;
+  color: #fff;
+}
+
+#articleContent .author-card__actions a.btn-outline { color: var(--primary); }
+#articleContent .author-card__actions a.btn-outline:hover { color: #fff; }
+
+/* ---------- "Leia também" (relacionados-inline.js) ---------- */
+.artigos-relacionados-inline {
+  margin: 2.4em 0;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: var(--primary-light);
+  font-family: var(--font-sans);
+}
+
+#articleContent .artigos-relacionados-inline .rel-title,
+.artigos-relacionados-inline .rel-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+  color: var(--ink);
 }
 
 .artigos-relacionados-inline .rel-list {
   list-style: none;
-  padding-left: 0;
-  margin: 0;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .artigos-relacionados-inline .rel-list li {
-  margin-bottom: 0.4rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 1px solid rgba(31, 92, 93, 0.15);
 }
 
+.artigos-relacionados-inline .rel-list li:first-child { border-top: 0; }
+
+#articleContent .artigos-relacionados-inline .rel-list a,
 .artigos-relacionados-inline .rel-list a {
-  color: #0d3b32;
+  display: block;
+  padding: 12px 22px 12px 0;
+  position: relative;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--primary-dark);
   text-decoration: none;
 }
 
-.artigos-relacionados-inline .rel-list a:hover {
-  text-decoration: underline;
-  color: #1a7f64;
+.artigos-relacionados-inline .rel-list a::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  transition: right .25s ease;
 }
 
-/* ==========================
-   INÍCIO DO BLOCO: BOTÃO AO FINAL DO ARTIGO
-   ========================== */
+.artigos-relacionados-inline .rel-list a:hover { color: var(--primary); }
+.artigos-relacionados-inline .rel-list a:hover::after { right: 0; }
 
-/* seleciona a área de rodapé do artigo (onde pode ficar um botão) */
+/* ---------- Chamada no final do artigo ---------- */
 .article-footer {
-  /* distância acima desta área, separando do conteúdo anterior */
-  margin-top: 32px;
-  /* alinhamento do texto: à esquerda; comentário diz que pode ser centralizado */
-  text-align: left; /* ou center se quiser centralizado */
+  margin-top: 36px;
+  padding: 30px;
+  border-radius: 22px;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 28px;
 }
 
-/* seleciona elementos com classe "btn" dentro de .article-footer (o botão) */
-.article-footer .btn {
-  /* exibe o botão como um bloco inline (comportamento de botão) */
-  display: inline-block;
-  /* cor de fundo do botão usando variável --primary */
-  background: var(--primary);
-  /* cor do texto dentro do botão (branco) */
+.article-footer::before {
+  content: "Quer conversar sobre isso com um profissional? O primeiro passo pode ser uma conversa.";
+  flex: 1 1 280px;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.45;
   color: #fff;
-  /* espaço interno do botão (topo/baixo, esquerda/direita) */
-  padding: 10px 20px;
-  /* deixa o botão com cantos totalmente arredondados (pílula) */
-  border-radius: 999px;
-  /* deixa o texto do botão mais forte (negrito suave) */
-  font-weight: 600;
-  /* tamanho da fonte do texto do botão */
-  font-size: 15px;
-  /* faz transições suaves de todas as propriedades que mudarem (hover) */
-  transition: all 0.25s ease;
 }
 
-/* estilo aplicado ao botão quando o mouse passa por cima (hover) */
+.article-footer .btn {
+  background: var(--accent);
+  color: var(--ink) !important;
+  box-shadow: none;
+}
+
 .article-footer .btn:hover {
-  /* altera a cor de fundo usando a variável --primary-700 */
-  background: var(--primary-700);
-  /* levanta ligeiramente o botão para dar efeito de clique/elevação */
-  transform: translateY(-2px);
+  background: #F7CF4C;
 }
 
-/* comentário explicativo: cobre um caso quando a imagem da capa está escondida */
-/* Remove espaço extra quando o artigo não tem imagem */
-/* seleciona um h1 que vem imediatamente depois de uma .article-cover com style contendo "display: none" */
-.article .article-cover[style*="display: none"] + h1 {
-  /* remove a margem superior do título (já que a imagem sumiu) */
-  margin-top: 0;
+/* ---------- Barra de progresso de leitura (menu.js) ---------- */
+.reading-progress {
+  position: fixed;
+  top: var(--header-h, 72px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1199;
+  pointer-events: none;
+}
+
+.reading-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--accent);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 640px) {
+  .article { padding-top: 16px; }
+
+  .article .container { padding: 0 10px; }
+
+  .article .post-card {
+    border-radius: 22px;
+    padding: 28px 18px 24px;
+  }
+
+  .article .post-card img.article-cover { border-radius: 14px; margin-bottom: 28px; }
+
+  .author-card {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+
+  .author-card__photo { width: 72px; height: 88px; }
+
+  .artigos-relacionados-inline { padding: 20px; }
+
+  .article-footer { padding: 24px 20px; }
+
+  .article-footer .btn { width: 100%; }
 }

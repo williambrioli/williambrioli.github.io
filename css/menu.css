@@ -1,120 +1,210 @@
 /* ==========================================================
-   📌 MENU PRINCIPAL — CABEÇALHO FLUTUANTE (desktop + mobile)
-   Arquivo: /css/menu.css
+   MENU.CSS — Cabeçalho fixo (computador, tablet e celular)
    ----------------------------------------------------------
-   Este arquivo controla todo o menu do seu site, tanto no
-   computador quanto no celular. Ele define:
-   - como o menu aparece no topo flutuando,
-   - como os links ficam,
-   - os efeitos quando passa o mouse,
-   - o botão de hambúrguer no celular,
-   - o menu estilo “cartão” que abre no mobile,
-   - e ajustes finos no footer.
-   Tudo aqui deixa o menu bonito, suave e moderno.
+   O HTML do menu vem do arquivo /menu.html e é colocado
+   dentro de <header data-menu> pelo /js/menu.js.
+   IDs usados pelo JavaScript (NÃO renomear): #topMenu, #hamburger
    ========================================================== */
 
+body { padding-top: var(--header-h, 72px); }
 
-
-/* ==========================================================
-   MENU — PREMIUM
-   ========================================================== */
-
-.top-menu {
+header[data-menu] {
   position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(var(--max-width), calc(100% - 40px));
-  top: 20px;
-  background: rgba(31, 92, 93, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: var(--radius-full);
-  padding: 12px 28px;
-  box-shadow: 0 8px 32px rgba(22, 63, 64, 0.2);
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  justify-content: center;
+  inset: 0 0 auto 0;
   z-index: 1200;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
+  height: var(--header-h, 72px);
+  background: rgba(243, 246, 244, 0.82);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid transparent;
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
 
-.top-menu.visible {
-  opacity: 1;
-  pointer-events: auto;
+header[data-menu].is-scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: var(--border, #DCE6E2);
+  box-shadow: 0 6px 24px rgba(14, 51, 53, 0.06);
+}
+
+.nav-shell {
+  height: 100%;
+  max-width: var(--max-width, 1200px);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .nav-shell { padding: 0 32px; }
+}
+
+/* ---------- Marca ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink, #0E3335);
+  flex: none;
+}
+
+/* O "arco" da marca: uma porta que se abre */
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 44px;
+  padding-top: 6px;
+  border-radius: 19px 19px 6px 6px;
+  background: var(--ink, #0E3335);
+  color: var(--accent, #F2C230);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-text strong {
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 600;
+  font-size: 1.08rem;
+  color: var(--ink, #0E3335);
+}
+
+.brand-text small {
+  font-size: 0.74rem;
+  color: var(--muted, #4F6466);
+  margin-top: 2px;
+}
+
+/* ---------- Links (computador) ---------- */
+.top-menu {
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .top-menu a {
-  color: #fff !important;
-  font-size: 0.92rem;
-  font-weight: 600;
-  padding: 10px 16px;
-  border-radius: var(--radius-full);
-  transition: var(--transition);
+  position: relative;
+  padding: 9px 11px;
+  border-radius: 999px;
+  color: var(--text, #16292A) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .top-menu a:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(31, 92, 93, 0.08);
+  color: var(--primary, #1F5C5D) !important;
 }
 
-/* Hamburger */
+.top-menu a.nav-cta {
+  margin-left: 10px;
+  padding: 10px 18px;
+  background: var(--ink, #0E3335);
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.top-menu a.nav-cta:hover {
+  background: var(--accent, #F2C230);
+  color: var(--ink, #0E3335) !important;
+}
+
+/* ---------- Botão hambúrguer ---------- */
 .hamburger {
   display: none;
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 2200;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  border: none;
-  padding: 12px 14px;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border, #DCE6E2);
   border-radius: 14px;
-  font-size: 22px;
-  box-shadow: var(--shadow-md);
+  background: #fff;
   cursor: pointer;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (max-width: 768px) {
-  .hamburger {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+.hamburger span {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink, #0E3335);
+  transition: transform .3s ease, opacity .2s ease, top .3s ease;
+}
+
+.hamburger span:nth-child(1) { top: 15px; }
+.hamburger span:nth-child(2) { top: 22px; }
+.hamburger span:nth-child(3) { top: 29px; }
+
+.hamburger[aria-expanded="true"] span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburger[aria-expanded="true"] span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 1099px) {
+  .hamburger { display: block; }
 
   .top-menu {
-    display: none;
-    top: 76px;
-    width: calc(100% - 32px);
-    max-width: 360px;
-    background: rgba(255, 255, 255, 0.97);
-    border-radius: 18px;
-    padding: 12px;
+    position: fixed;
+    top: calc(var(--header-h, 72px) + 8px);
+    left: 12px;
+    right: 12px;
+    max-height: calc(100vh - var(--header-h, 72px) - 24px);
+    overflow-y: auto;
     flex-direction: column;
-    gap: 4px;
-    box-shadow: var(--shadow-lg);
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--border, #DCE6E2);
+    border-radius: 22px;
+    box-shadow: 0 24px 64px rgba(14, 51, 53, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .25s ease, transform .3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear .3s;
   }
 
   .top-menu.open {
-    display: flex !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .25s ease, transform .3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
   }
 
   .top-menu a {
-    width: 100%;
-    padding: 14px 18px;
-    color: var(--text) !important;
-    border-radius: 12px;
-    text-align: left;
+    padding: 14px 16px;
+    font-size: 1.02rem;
+    border-radius: 14px;
   }
 
-  .top-menu a:active {
-    background: var(--primary-light);
+  .top-menu a.nav-cta {
+    margin: 8px 0 2px;
+    text-align: center;
+    padding: 15px 16px;
   }
 }
 
-footer.site-footer h2 {
-  text-align: center !important;
+@media (min-width: 640px) and (max-width: 1099px) {
+  .top-menu {
+    left: auto;
+    width: 360px;
+    right: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-text small { display: none; }
 }
