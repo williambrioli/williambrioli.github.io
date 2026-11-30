@@ -8,13 +8,13 @@
 
 const authorBioHTML = `
 <div class="author-card">
-  <div class="author-card__photo" role="img" aria-label="Foto de William Brioli"></div>
+  <div class="author-card__photo" role="img" aria-label="Foto de William Pavan Brioli"></div>
   <div class="author-card__body">
     <h2>Sobre o autor</h2>
-    <p><strong>William Brioli</strong> é <span data-prof-title>psicoterapeuta</span> de orientação psicanalítica e junguiana. Há <strong>22 anos</strong> trabalha com desenvolvimento humano e hoje acompanha adultos e casais na clínica, além de levar palestras e consultorias a empresas.</p>
-    <p>Atende <strong>presencialmente em Ilha Solteira (SP)</strong> e <strong>online para todo o Brasil</strong>. A base do trabalho é a psicanálise e a psicologia analítica de Carl Gustav Jung, com recursos da Terapia Cognitivo-Comportamental quando fazem sentido.</p>
+    <p><strong>William Pavan Brioli</strong> é psicólogo clínico (CRP 06/239913) com formação em psicanálise. Há <strong>22 anos</strong> trabalha com educação e desenvolvimento humano e hoje acompanha adultos e casais na clínica, além de levar palestras e consultorias a empresas.</p>
+    <p>Atende <strong>presencialmente em Ilha Solteira (SP)</strong>, recebendo pessoas de toda a região, e <strong>online para todo o Brasil</strong>. Trabalha com orientação psicanalítica, psicologia analítica de Carl Gustav Jung e Terapia Cognitivo-Comportamental.</p>
     <p class="author-card__quote">“Minha missão é ajudar você a compreender suas histórias, elaborar seus desafios e construir um caminho mais leve e consciente.”</p>
-    <p class="author-crp" data-crp hidden></p>
+    <p class="author-crp">William Pavan Brioli · Psicólogo · CRP 06/239913</p>
     <div class="author-card__actions">
       <a class="btn btn-sm" href="/agendaonline.html">Agendar consulta</a>
       <a class="btn btn-outline btn-sm" href="/#sobre">Conhecer meu trabalho</a>

@@ -13,22 +13,15 @@
 
 window.SITE_DATA = { // Cria um objeto global chamado SITE_DATA no objeto window (acessível em qualquer lugar do site).
   contact: { // Inicio do bloco "contact": guarda dados de contato (nome, título, telefone, horário, textos do botão).
-    name: "William Brioli", // O nome que será exibido no site (por exemplo no cabeçalho ou seção de contato).
-    title: "<span data-prof-title>Psicoterapeuta</span> de orientação psicanalítica e junguiana. Atendimento para adultos e casais, presencial em Ilha Solteira (SP) e online. Palestras e consultorias em desenvolvimento humano para empresas.", // Texto de apresentação que aparece no rodapé.
+    name: "William Pavan Brioli", // O nome que será exibido no site (por exemplo no cabeçalho ou seção de contato).
+    title: "Psicólogo clínico com formação em psicanálise. Orientação psicanalítica, psicologia analítica (Jung) e TCC para adultos e casais, presencial em Ilha Solteira (SP) e online. Palestras e consultorias em desenvolvimento humano para empresas.", // Texto de apresentação que aparece no rodapé.
     hoursHTML: "Segunda à sexta-feira — 8h00 às 22h00 (consulte agenda)", // Texto com o horário de atendimento; pode conter HTML se necessário.
     phoneDisplay: "", // Texto para exibir o telefone (visível para o usuário). Está vazio aqui — preencha se quiser mostrar o número.
     phoneHref: "", // Valor para usar em links (ex: "tel:+5511999999999"). Está vazio — preencha para tornar o telefone clicável.
     contactButtonText: "Enviar mensagem", // Texto do botão principal de contato (o que o usuário verá).
-    // ===================== REGISTRO PROFISSIONAL (CRP) =====================
-    // QUANDO SAIR SEU REGISTRO: apague as duas barras (//) do começo da linha "crp"
-    // e coloque o seu número. O site muda sozinho:
-    //   • "Psicoterapeuta" vira "Psicólogo" na sua apresentação;
-    //   • aparece "William Pavan Brioli · Psicólogo · CRP ..." no topo, em "Sobre mim",
-    //     no rodapé e no quadro do autor de todos os artigos;
-    //   • o logo Ψ passa a aparecer no cabeçalho e no rodapé.
-    // crp: "CRP 06/000000",
-    fullName: "William Pavan Brioli",      // nome completo que acompanha o CRP
-    titleWithCRP: "Psicólogo",             // título usado depois que o CRP for preenchido
+    // Registro profissional (aparece no cabeçalho, no rodapé, em "Sobre mim" e nos artigos)
+    crp: "CRP 06/239913",
+    fullName: "William Pavan Brioli",
     contactButtonWA: "generic" // Configuração relacionada ao botão WhatsApp (ex.: tipo de botão). Aqui está como "generic".
   }, // Fim do bloco "contact"
 

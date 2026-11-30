@@ -217,8 +217,6 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
 // o resto do site continua funcionando normalmente.
 //  • Cabeçalho ganha sombra ao rolar a página
 //  • Menu do celular fecha com a tecla Esc e ao clicar em links
-//  • Registro profissional: com o CRP preenchido em /js/site-data.js,
-//    troca "psicoterapeuta" por "psicólogo", mostra o CRP e o logo Ψ
 //  • Capas ilustradas automáticas para artigos sem imagem própria
 //  • Botão "Agendar" do final dos artigos leva para a agenda
 //  • Barra de progresso de leitura nos artigos
@@ -296,35 +294,6 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
       if (h && h.getAttribute("aria-expanded") === "false") h.setAttribute("aria-label", "Abrir menu");
     });
     obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["aria-expanded"] });
-  }
-
-  // ---------- Registro profissional (CRP) ----------
-  // Sem CRP: o site mostra "psicoterapeuta" e a marca "WB".
-  // Com CRP preenchido em /js/site-data.js: troca para "psicólogo",
-  // mostra "Nome completo · Psicólogo · CRP" e o logo Ψ.
-  function applyProfessionalState() {
-    const c = (window.SITE_DATA && window.SITE_DATA.contact) || {};
-    const crp = (c.crp || "").trim();
-    if (!crp) return;
-    const fullName = c.fullName || "William Pavan Brioli";
-    const title = c.titleWithCRP || "Psicólogo";
-    document.body.classList.add("has-crp");
-    document.querySelectorAll("[data-crp]").forEach(el => {
-      el.textContent = fullName + " · " + title + " · " + crp;
-      el.hidden = false;
-    });
-    document.querySelectorAll("[data-prof-title]").forEach(el => {
-      if (el.dataset.profDone) return;
-      const first = (el.textContent || "").trim().charAt(0);
-      el.textContent = first && first === first.toUpperCase() ? title : title.toLowerCase();
-      el.dataset.profDone = "1";
-    });
-    document.querySelectorAll(".brand-mark").forEach(el => {
-      if (el.dataset.logoDone) return;
-      el.innerHTML = '<img src="/img/logo/logo-psi.svg" alt="" width="44" height="44">';
-      el.classList.add("brand-mark--logo");
-      el.dataset.logoDone = "1";
-    });
   }
 
   // ---------- Botões de agendamento ----------
@@ -481,7 +450,7 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
       motif(th, r) +
       `<rect x="72" y="456" width="44" height="52" rx="22" ry="22" fill="none" stroke="${th.fg}" stroke-width="3"/>` +
       `<text x="72" y="560" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="${ink}">${th.label}</text>` +
-      `<text x="72" y="596" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="${ink}" opacity=".65">William Brioli</text>` +
+      `<text x="72" y="596" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="${ink}" opacity=".65">William Pavan Brioli · Psicólogo · CRP 06/239913</text>` +
       `</svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
@@ -679,12 +648,29 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
     });
   }
 
+  // ---------- Favicon (ícone da aba) ----------
+  // Páginas que não declaram ícone (como os artigos) recebem o logo Ψ.
+  // O "?v=3" obriga o navegador a trocar o ícone antigo guardado na memória.
+  function initFavicon() {
+    if (document.querySelector('link[rel~="icon"]')) return;
+    const add = (rel, href, sizes) => {
+      const l = document.createElement("link");
+      l.rel = rel; l.href = href;
+      if (sizes) { l.sizes = sizes; l.type = "image/png"; }
+      document.head.appendChild(l);
+    };
+    add("icon", "/img/favicon/favicon-32.png?v=3", "32x32");
+    add("icon", "/img/favicon/favicon-16.png?v=3", "16x16");
+    add("apple-touch-icon", "/img/favicon/apple-touch-icon.png?v=3");
+  }
+
   function safe(fn) {
     try { const r = fn(); if (r && r.catch) r.catch(err => console.warn("[ui]", err)); }
     catch (err) { console.warn("[ui]", err); }
   }
 
   function start() {
+    safe(initFavicon);
     safe(initHeaderScroll);
     safe(initMenuExtras);
     safe(initReadingProgress);
@@ -693,11 +679,7 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
     safe(initSwipe);
     safe(initBookingButtons);
     safe(initArticleCover);
-    // O rodapé e o quadro do autor são montados por outros scripts:
-    // preenchemos o CRP depois que eles terminam.
-    setTimeout(() => safe(applyProfessionalState), 0);
-    window.addEventListener("load", () => safe(applyProfessionalState));
-    if (window.__menuCarregado) window.__menuCarregado.then(() => { safe(initHeaderScroll); safe(applyProfessionalState); });
+    if (window.__menuCarregado) window.__menuCarregado.then(() => safe(initHeaderScroll));
   }
 
   if (document.readyState === "loading") {

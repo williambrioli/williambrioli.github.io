@@ -57,7 +57,7 @@
         const name = cfg && cfg.name ? escapeHtml(cfg.name) : "Nome";
 
         // Título profissional
-        const title = cfg && cfg.title ? cfg.title : ""; // aceita HTML (ex.: <span data-prof-title>)
+        const title = cfg && cfg.title ? cfg.title : ""; // texto de apresentação (aceita HTML simples)
 
         // Horário de atendimento (aqui é HTML permitido)
         const hoursHTML = cfg && cfg.hoursHTML ? cfg.hoursHTML : "Horário indisponível";
@@ -96,8 +96,8 @@
           ["/#palestras", "Palestras"],
           ["/#duvidas", "Dúvidas"],
           ["/blog.html", "Blog"],
-          ["/agendaonline.html", "Agenda online"],
-          ["/depoimentos.html", "Avalie meu trabalho"]
+          ["/agendaonline.html", "Agenda online"]
+          // ["/depoimentos.html", "Avalie meu trabalho"] // oculto por enquanto (Nota Técnica CFP 1/2022); para voltar, apague as duas barras do início desta linha e coloque uma vírgula no fim da linha de cima
         ];
 
         container.innerHTML = `
@@ -106,15 +106,14 @@
 
               <div class="footer-brand">
                 <a class="brand" href="/" aria-label="${name} — página inicial">
-                  <span class="brand-mark" aria-hidden="true">WB</span>
+                  <span class="brand-mark" aria-hidden="true"><img src="/img/logo/logo-psi.svg" alt="" width="44" height="44"></span>
                   <span class="brand-text">
                     <strong>${name}</strong>
-                    <small>Psicoterapia e Desenvolvimento Humano</small>
+                    <small>Psicólogo · CRP 06/239913</small>
                   </span>
                 </a>
                 <p class="footer-title">${title}</p>
-                <!-- CRP: preenchido automaticamente a partir do /js/site-data.js -->
-                <p class="footer-crp" data-crp hidden></p>
+                <p class="footer-crp">William Pavan Brioli · Psicólogo · CRP 06/239913</p>
               </div>
 
               <div class="footer-col">
@@ -144,7 +143,7 @@
             </div>
 
             <div class="footer-bottom">
-              <p>© ${year} ${name}. Todos os direitos reservados.</p>
+              <p>© ${year} William Pavan Brioli · Psicólogo · CRP 06/239913. Todos os direitos reservados.</p>
               <p>Este site não oferece atendimento de emergência. Em crise, ligue <strong>188</strong> (CVV) ou <strong>192</strong> (SAMU).</p>
             </div>
           </div>
