@@ -126,12 +126,16 @@
   color: var(--primary);
 }
 
+.hero-subtitle:has(+ .hero-crp) { margin-bottom: 16px; }
+
 .hero-crp {
-  margin-top: 14px;
-  font-size: 0.88rem;
+  margin: 0 0 30px;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--primary);
 }
+
+.hero-crp strong { color: var(--ink); }
 
 /* Foto em arco — o elemento marcante do site (uma porta que se abre) */
 .hero__media {
