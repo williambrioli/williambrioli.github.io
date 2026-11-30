@@ -1,0 +1,93 @@
+/* ============================================================
+   WHATSAPP-FAB.CSS — Botão flutuante do WhatsApp
+   O HTML vem de /whatsapp.html (carregado pelo load-whatsapp.js)
+   ID usado pelo script (NÃO renomear): #waFab
+   ============================================================ */
+
+.whatsapp-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1500;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  box-shadow: 0 10px 28px rgba(18, 140, 70, 0.38), 0 2px 6px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .3s ease;
+}
+
+.whatsapp-fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: waRing 2.6s ease-out 3s 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.whatsapp-fab:hover {
+  transform: scale(1.07);
+  box-shadow: 0 14px 34px rgba(18, 140, 70, 0.45), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.whatsapp-fab a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.whatsapp-fab svg { width: 32px; height: 32px; }
+
+/* Etiqueta "Fale comigo" (aparece no computador) */
+.whatsapp-label {
+  position: fixed;
+  right: 92px;
+  bottom: 34px;
+  z-index: 1500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink, #0E3335);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(14, 51, 53, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(8px);
+  animation: waLabel .6s cubic-bezier(0.22, 1, 0.36, 1) 2.5s forwards;
+}
+
+@keyframes waRing {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes waLabel {
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+  .whatsapp-label { display: none; }
+
+  .whatsapp-fab {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .whatsapp-fab svg { width: 29px; height: 29px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-fab::before { animation: none; }
+  .whatsapp-label { animation: none; opacity: 1; transform: none; }
+}
