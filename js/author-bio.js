@@ -1,19 +1,12 @@
-/* ============================================
-   /js/author-bio.js
-
-   Coloca o quadro "Sobre o autor" no final de cada artigo,
-   dentro da <div id="authorBio"></div>.
-   O visual está em /css/article-page.css (.author-card).
-   ============================================ */
-
+// Quadro "Sobre o autor" no final de cada artigo.
 const authorBioHTML = `
 <div class="author-card">
-  <div class="author-card__photo" role="img" aria-label="Foto de William Pavan Brioli"></div>
+  <div class="author-card__photo" role="img" aria-label="William Pavan Brioli, psicólogo, em Ilha Solteira (SP)"></div>
   <div class="author-card__body">
     <h2>Sobre o autor</h2>
-    <p><strong>William Pavan Brioli</strong> é psicólogo clínico (CRP 06/239913) com formação em psicanálise. Há <strong>22 anos</strong> trabalha com educação e desenvolvimento humano e hoje acompanha adultos e casais na clínica, além de levar palestras e consultorias a empresas.</p>
-    <p>Atende <strong>presencialmente em Ilha Solteira (SP)</strong>, recebendo pessoas de toda a região, e <strong>online para todo o Brasil</strong>. Trabalha com orientação psicanalítica, psicologia analítica de Carl Gustav Jung e Terapia Cognitivo-Comportamental.</p>
-    <p class="author-card__quote">“Minha missão é ajudar você a compreender suas histórias, elaborar seus desafios e construir um caminho mais leve e consciente.”</p>
+    <p>Sou psicólogo clínico e atendo adultos e casais, presencial em Ilha Solteira (SP) e online para todo o Brasil e exterior; também atuo com atendimento a empresas e palestras.</p>
+    <p>Formação: Bacharel em Psicologia — EBWU (Miami, EUA); Pós-graduação em Terapia Cognitivo-Comportamental (TCC); Pós-graduação em Neurociência, Comunicação e Desenvolvimento Humano. São 22 anos de atuação profissional.</p>
+    <p>Minha orientação é <strong>psicanalítica</strong>, e trabalho com a <strong>psicologia analítica de Carl Gustav Jung</strong> e com a <strong>Terapia Cognitivo-Comportamental</strong>. Acredito em uma escuta sem pressa e sem julgamentos, que respeita a história e o tempo de cada pessoa.</p>
     <p class="author-crp">William Pavan Brioli · Psicólogo · CRP 06/239913</p>
     <div class="author-card__actions">
       <a class="btn btn-sm" href="/agendaonline.html">Agendar consulta</a>
@@ -25,6 +18,5 @@ const authorBioHTML = `
 
 document.addEventListener("DOMContentLoaded", () => {
   const el = document.getElementById("authorBio");
-
   if (el) el.innerHTML = authorBioHTML;
 });

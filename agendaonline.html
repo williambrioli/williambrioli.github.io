@@ -3,117 +3,57 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-
-
- <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RYLQ3PRWRS">
-</script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RYLQ3PRWRS');
-</script> 
-
-
-  
-
-  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32.png?v=3">
-  <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16.png">
+  <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/img/favicon/site.webmanifest">
   <meta name="theme-color" content="#F3F6F4">
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/menu.css">
-<link rel="stylesheet" href="/css/index.css">
-<link rel="stylesheet" href="/css/whatsapp-fab.css">
-
-<link rel="canonical" href="https://williambrioli.com.br/agendaonline.html">
-<title>Agendar consulta | William Pavan Brioli – Psicólogo – CRP 06/239913</title>
-<meta name="description" content="Agende sua consulta com William Pavan Brioli, psicólogo (CRP 06/239913) em Ilha Solteira (SP). Escolha o horário e se prefere atendimento presencial ou online.">
-
-
-<style>
-  .agenda-card { 
-    margin: 40px auto; 
-    padding: 0; 
-  }
-
-  .agenda-card iframe {
-  width: 100%;
-  height: 100vh; /* altura tela */
-  border: none;
-  border-radius: 16px;
-}
-
-  
-</style>
- 
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/whatsapp-fab.css">
+  <link rel="canonical" href="https://williambrioli.com.br/agendaonline.html">
+  <title>Agendar consulta | William Pavan Brioli – Psicólogo – CRP 06/239913</title>
+  <meta name="description" content="Agende sua consulta com William Pavan Brioli, psicólogo (CRP 06/239913). Escolha o horário e a modalidade de atendimento.">
+  <style>
+    .agenda-card { margin: 40px auto; padding: 0; }
+    .agenda-card iframe { width: 100%; height: 900px; border: none; border-radius: 16px; display: block; }
+  </style>
 </head>
 <body>
-    
-
-      
-   <!--src="https://script.google.com/macros/s/AKfycbyF9OL6VX2xywTHsyu_ZKekk1YZn7d7eqIqZ1mdxt-Vc1Z6OLGdAMV2TRLNiPoCfApO/exec?page=chaveagenda&target=agendaonline"> -->  
-   <main>
-  <section class="page-intro">
-    <div class="container">
-      <h1>Agende sua consulta online</h1>
-      <p>Escolha o dia, o horário e se prefere atendimento presencial ou online. Se tiver alguma dúvida antes, é só me chamar no WhatsApp.</p>
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <h1>Agende sua consulta</h1>
+        <p>Escolha o dia, o horário e a modalidade de atendimento. Se tiver alguma dúvida antes, é só entrar em contato.</p>
+      </div>
+    </section>
+    <div class="container section-card agenda-card">
+      <iframe id="agendaFrame" src="https://script.google.com/macros/s/AKfycby3NjfRsIVXcmJjFujV4_IB5shNU5mzAWqGiV0LC68H8Kn9jTNSDdkPmqj-KEPn2Xzdjg/exec" title="Agendamento de sessão" loading="lazy"></iframe>
     </div>
-  </section>
-  <div class="container section-card agenda-card">
-    
-    <iframe 
-        id="agendaFrame"
-        src="https://script.google.com/macros/s/AKfycby3NjfRsIVXcmJjFujV4_IB5shNU5mzAWqGiV0LC68H8Kn9jTNSDdkPmqj-KEPn2Xzdjg/exec">
-             
-    </iframe>
+  </main>
 
-  </div>
-</main>
-    
-   
-   
-  
+  <footer id="contato" class="site-footer">
+    <div class="container section-card" id="footerContainer"></div>
+  </footer>
 
-<!-- CONTATO / RODAPÉ -->
-    <footer id="contato" class="site-footer">
-  <div class="container section-card" id="footerContainer">
-    <!-- Conteúdo será injetado via JS -->
-  </div>
-</footer>  
-
-
-  
-
-<script src="/js/config-whatsapp.js"></script>
-<!-- Script com configuração do WhatsApp (número, mensagens, etc.) -->
-
-<!-- Scripts complementares -->
-<script src="/js/load-whatsapp.js"></script>
-<!-- Script para carregar integração/funcionalidade do WhatsApp -->
-  
-
-<script src="/js/menu.js"></script>
-<!-- Script que injeta e controla o menu do site -->
-
-<script src="/js/footer-inject.js"></script>
-<!-- Script que injeta o conteúdo do rodapé (footer) -->
-
-<script src="/js/author-bio.js"></script>
-<!-- Script que injeta a bio do autor, se houver -->
-
-<script>
-  document.addEventListener("DOMContentLoaded", carregarMenu);
-  // Faz o menu aparecer automaticamente chamando a função carregarMenu definida em menu.js
-</script>
-
-
-<!-- Carrega o arquivo com textos e botões -->
-<script src="/js/site-data.js"></script>
-
-
-
+  <script src="/js/site-data.js"></script>
+  <script src="/js/config-whatsapp.js"></script>
+  <script src="/js/load-whatsapp.js"></script>
+  <script src="/js/menu.js"></script>
+  <script src="/js/footer-inject.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", carregarMenu);
+    // A agenda avisa a altura do conteúdo para a página não ficar com duas barras de rolagem.
+    window.addEventListener('message', function (e) {
+      var f = document.getElementById('agendaFrame');
+      if (!f || !e.data || e.data.siga !== 'agenda') return;
+      var host = '';
+      try { host = new URL(e.origin).hostname; } catch (x) { return; }
+      if (!/(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(host)) return;
+      if (e.data.altura) f.style.height = Math.min(Math.max(+e.data.altura, 400), 4000) + 'px';
+      if (e.data.topo) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
 </body>
 </html>

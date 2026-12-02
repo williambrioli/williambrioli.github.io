@@ -3,112 +3,92 @@
    (também carregado em todas as páginas de artigo)
    ------------------------------------------------------------
    IDs e classes usados pelos scripts (NÃO renomear):
-   .blog-hero, #heroTitle, #heroSubtitle, #heroSmall,
+   .blog-hero, .blog-hero__img, #heroTitle, #heroSubtitle, #heroSmall,
    #postsGrid, .post-card, .post-card-body, .post-meta,
    .post-excerpt, .post-card-footer, #postsMessage,
    #postModalBackdrop e demais .modal-*
    ============================================================ */
 
-/* ---------- Topo do blog ---------- */
+/* ---------- Topo do blog e dos artigos ----------
+   Mesmo desenho e mesmo tamanho do topo da página inicial:
+   texto à esquerda, foto em arco à direita (a mesma imagem do index). */
 .blog-hero-wrap {
-  padding: clamp(16px, 3vw, 32px) 0 0;
+  padding: clamp(28px, 5vw, 64px) 0 clamp(20px, 3vw, 36px);
+  overflow: hidden;
 }
 
 .blog-hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(260px, 34vw, 380px);
-  padding: clamp(32px, 5vw, 56px);
-  border-radius: 28px;
-  overflow: hidden;
-  background-color: var(--ink);
-  background-size: cover;
-  background-position: 70% 35%;
-  color: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
 }
 
-/* Véu escuro: a foto aparece à direita, o texto fica legível à esquerda */
-.blog-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(14, 51, 53, 0.97) 0%, rgba(14, 51, 53, 0.9) 38%, rgba(14, 51, 53, 0.45) 72%, rgba(14, 51, 53, 0.25) 100%);
-}
-
-.blog-hero::after {
-  content: "";
-  position: absolute;
-  right: 8%;
-  top: 22%;
-  width: 180px;
-  height: 230px;
-  border: 2px solid rgba(242, 194, 48, 0.5);
-  border-radius: 999px 999px 0 0;
-  border-bottom: 0;
-  z-index: -1;
-  pointer-events: none;
-}
+.blog-hero__texto { max-width: 620px; }
 
 .blog-hero h1 {
-  color: #fff;
-  font-size: clamp(2.6rem, 6vw, 4.2rem);
-  line-height: 1;
-  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: clamp(2.4rem, 5.4vw, 3.8rem);
+  line-height: 1.04;
+  margin: 0 0 16px;
 }
 
 .blog-hero p {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  color: var(--muted, var(--ink));
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
   max-width: 520px;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .blog-hero small {
   display: inline-block;
-  color: var(--accent);
-  font-size: 0.9rem;
-  font-weight: 500;
+  color: var(--primary, var(--ink));
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
-/* Nas páginas de artigo o topo fica compacto (o foco é a leitura) */
-main:has(> .article) .blog-hero,
-body.is-article .blog-hero {
-  min-height: 0;
-  padding: 22px 28px;
-  border-radius: 20px;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 14px;
+.blog-hero__media {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 460px);
 }
 
-main:has(> .article) .blog-hero::after,
-body.is-article .blog-hero::after { display: none; }
-
-main:has(> .article) .blog-hero::before,
-body.is-article .blog-hero::before {
-  background: linear-gradient(90deg, rgba(14, 51, 53, 0.97) 0%, rgba(14, 51, 53, 0.9) 60%, rgba(14, 51, 53, 0.7) 100%);
+.blog-hero__arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
 }
 
-main:has(> .article) .blog-hero h1,
-body.is-article .blog-hero h1 {
-  font-size: 1.5rem;
-  margin: 0;
+.blog-hero__arch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(18px, -18px);
+  border: 2px solid var(--accent);
+  border-radius: 999px 999px 30px 30px;
 }
 
-main:has(> .article) .blog-hero p,
-body.is-article .blog-hero p {
-  font-size: 1rem;
-  margin: 0;
+.blog-hero__img {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 30px 30px;
+  background-color: var(--primary-dark);
+  background-size: cover;
+  background-position: 42% center;
+  box-shadow: 0 24px 48px -12px rgba(14, 51, 53, 0.35);
+  overflow: hidden;
 }
 
-main:has(> .article) .blog-hero small,
-body.is-article .blog-hero small { display: none; }
+@media (max-width: 980px) {
+  .blog-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+  .blog-hero__media { width: min(78%, 380px); }
+}
+
+@media (max-width: 760px) {
+  .blog-hero { grid-template-columns: 1fr; gap: 36px; }
+  .blog-hero__texto { max-width: none; }
+  .blog-hero__media { width: 82%; }
+  .blog-hero__arch::before { transform: translate(12px, -12px); }
+}
 
 /* ---------- Lista de artigos ---------- */
 .blog-section {

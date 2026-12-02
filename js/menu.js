@@ -313,7 +313,7 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
   // Artigos que usam a foto padrão ganham uma capa ilustrada própria,
   // nas cores do site, gerada a partir do tema do título.
   // Se o posts.json tiver uma imagem própria, ela é usada no lugar.
-  const GENERIC_COVER = /HEROog\.jpg|terapiaepsicanalise\.png/i;
+  const GENERIC_COVER = /capa-padrao\.jpg/i;
   const isGenericCover = (src) => !src || GENERIC_COVER.test(src);
 
   function norm(t) {
@@ -439,6 +439,94 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
     return g;
   }
 
+
+  // Desenhos extras: além do desenho do tema, cada artigo sorteia (pelo título) um destes,
+  // para as capas não ficarem todas iguais.
+  const EXTRAS = {
+    montanhas(th, r) {
+      let g = "";
+      for (let l = 0; l < 3; l++) {
+        const base = 560 - l * 50, n = 4 + l;
+        let d = `M 560 ${base}`;
+        for (let i = 0; i <= n; i++) { const x = 560 + (i + 0.5) * 640 / (n + 0.5); d += ` L ${x} ${base - 110 - r() * 150 + l * 20} L ${Math.min(1200, x + 640 / (n + 0.5) / 2)} ${base}`; }
+        d += ` L 1200 ${base} L 1200 630 L 560 630 Z`;
+        g += `<path d="${d}" fill="${l === 2 ? th.fg : th.soft}" opacity="${l === 2 ? 0.55 : 0.2 + l * 0.15}"/>`;
+      }
+      g += `<circle cx="${900 + r() * 200}" cy="${110 + r() * 60}" r="34" fill="${th.fg}"/>`;
+      return g;
+    },
+    constelacao(th, r) {
+      const pts = [];
+      for (let i = 0; i < 9; i++) pts.push([620 + r() * 520, 90 + r() * 400]);
+      let g = "";
+      for (let i = 1; i < pts.length; i++) g += `<line x1="${pts[i - 1][0]}" y1="${pts[i - 1][1]}" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="${th.soft}" stroke-width="2" opacity=".6"/>`;
+      pts.forEach((q, i) => { g += `<circle cx="${q[0]}" cy="${q[1]}" r="${i % 4 === 0 ? 12 : 6}" fill="${i % 4 === 0 ? th.fg : th.soft}"/>`; });
+      for (let i = 0; i < 30; i++) g += `<circle cx="${560 + r() * 640}" cy="${r() * 420}" r="2" fill="${th.soft}" opacity=".5"/>`;
+      return g;
+    },
+    ramos(th, r) {
+      let g = `<path d="M 900 600 C 860 450 960 330 ${880 + r() * 80} 110" fill="none" stroke="${th.soft}" stroke-width="5"/>`;
+      for (let i = 0; i < 9; i++) {
+        const t = i / 9, y = 560 - t * 440, x = 895 + Math.sin(t * 5) * 38, side = i % 2 ? 1 : -1, ang = side * (35 + r() * 25);
+        g += `<ellipse cx="${x + side * 52}" cy="${y}" rx="${58 - t * 20}" ry="${20 - t * 6}" transform="rotate(${ang} ${x + side * 52} ${y})" fill="${i % 4 === 0 ? th.fg : th.soft}" opacity="${i % 4 === 0 ? 1 : 0.7}"/>`;
+      }
+      return g;
+    },
+    janelas(th, r) {
+      let g = "";
+      const acesa = Math.floor(r() * 6);
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) {
+        const x = 640 + i * 170, y = 120 + j * 230, w = 120, h = 180;
+        g += `<path d="M${x} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${y + h}Z" fill="${i * 2 + j === acesa ? th.fg : "none"}" stroke="${i * 2 + j === acesa ? th.fg : th.soft}" stroke-width="3" opacity="${i * 2 + j === acesa ? 1 : 0.7}"/>`;
+      }
+      return g;
+    },
+    ponte(th, r) {
+      const y = 400 + r() * 40;
+      let g = `<line x1="560" y1="${y}" x2="1200" y2="${y}" stroke="${th.soft}" stroke-width="4"/>`;
+      for (let i = 0; i < 4; i++) {
+        const x = 580 + i * 150;
+        g += `<path d="M${x} ${y}A75 ${70 + r() * 40} 0 0 1 ${x + 150} ${y}" fill="none" stroke="${i === 2 ? th.fg : th.soft}" stroke-width="${i === 2 ? 6 : 3}"/>`;
+      }
+      g += `<circle cx="${760 + r() * 300}" cy="${y - 12}" r="9" fill="${th.fg}"/>`;
+      return g;
+    },
+    pontos(th, r) {
+      let g = "";
+      const cx = 880 + r() * 120, cy = 300 + r() * 80;
+      for (let i = 0; i < 12; i++) for (let j = 0; j < 9; j++) {
+        const x = 590 + i * 52, y = 70 + j * 52, d = Math.hypot(x - cx, y - cy), rad = Math.max(2, 20 - d / 22);
+        g += `<circle cx="${x}" cy="${y}" r="${rad.toFixed(1)}" fill="${d < 90 ? th.fg : th.soft}" opacity="${d < 90 ? 1 : 0.55}"/>`;
+      }
+      return g;
+    },
+    ondas(th, r) {
+      let g = "";
+      const cx = 850 + r() * 150, cy = 280 + r() * 100;
+      for (let i = 1; i <= 7; i++) g += `<circle cx="${cx}" cy="${cy}" r="${i * 48}" fill="none" stroke="${i === 1 ? th.fg : th.soft}" stroke-width="${i === 1 ? 6 : 2.5}" opacity="${1 - i * 0.1}"/>`;
+      g += `<circle cx="${cx}" cy="${cy}" r="12" fill="${th.fg}"/>`;
+      return g;
+    },
+    fios(th, r) {
+      let g = "";
+      const fx = 1010 + r() * 60, fy = 260 + r() * 100;
+      for (let i = 0; i < 11; i++) {
+        const y0 = 60 + i * 50;
+        g += `<path d="M 580 ${y0} C 780 ${y0 + (r() - 0.5) * 160} 880 ${fy + (r() - 0.5) * 80} ${fx} ${fy}" fill="none" stroke="${i === 5 ? th.fg : th.soft}" stroke-width="${i === 5 ? 5 : 2}" opacity="${i === 5 ? 1 : 0.5}"/>`;
+      }
+      g += `<circle cx="${fx}" cy="${fy}" r="16" fill="${th.fg}"/>`;
+      return g;
+    }
+  };
+  const EXTRAS_ORDEM = ["montanhas", "constelacao", "ramos", "janelas", "ponte", "pontos", "ondas", "fios"];
+
+  function motifVariado(th, r, title) {
+    const h = hashStr("v:" + (title || "x"));
+    const i = h % 12;               // 3 em 12: o desenho do tema; o resto: um dos extras
+    if (i < 3) return motif(th, r);
+    return EXTRAS[EXTRAS_ORDEM[((h >>> 4) + i) % EXTRAS_ORDEM.length]](th, r);
+  }
+
   function coverSVG(title) {
     const th = themeFor(title);
     const r = rng(hashStr(title || "x"));
@@ -447,7 +535,7 @@ document.addEventListener("DOMContentLoaded", carregarMenu);
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">` +
       `<rect width="1200" height="630" fill="${th.bg}"/>` +
       `<circle cx="${980 + r() * 160}" cy="${60 + r() * 80}" r="${260 + r() * 80}" fill="${th.soft}" opacity="${th.light ? 0.18 : 0.08}"/>` +
-      motif(th, r) +
+      motifVariado(th, r, title) +
       `<rect x="72" y="456" width="44" height="52" rx="22" ry="22" fill="none" stroke="${th.fg}" stroke-width="3"/>` +
       `<text x="72" y="560" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="${ink}">${th.label}</text>` +
       `<text x="72" y="596" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="${ink}" opacity=".65">William Pavan Brioli · Psicólogo · CRP 06/239913</text>` +

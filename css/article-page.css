@@ -53,6 +53,7 @@
 }
 
 #articleContent { order: 4; }
+#authorBio { order: 4; }
 .article-footer { order: 5; }
 
 /* ---------- Texto do artigo ---------- */
@@ -182,7 +183,7 @@
   width: 96px;
   height: 116px;
   border-radius: 999px 999px 16px 16px;
-  background: var(--primary-dark) url("/img/HEROog.jpg") 42% 30% / auto 150% no-repeat;
+  background: var(--primary-dark) url("/img/hero.jpg") 42% 30% / auto 150% no-repeat;
 }
 
 #articleContent .author-card h2 {
@@ -362,3 +363,6 @@
 
   .article-footer .btn { width: 100%; }
 }
+
+/* Espaço entre os parágrafos do "Sobre o autor" */
+.author-card__body p { margin: 0 0 0.75em; }

@@ -1,9 +1,4 @@
-# williambrioli.com.br
-# Buscadores e assistentes de IA podem ler todo o conteúdo público do site.
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /prospector.html
-Disallow: /gerar-sitemap.html
 
 Sitemap: https://williambrioli.com.br/sitemap.xml

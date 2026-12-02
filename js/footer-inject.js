@@ -90,14 +90,15 @@
 
         // Links do rodapé (mesmos destinos do menu)
         const links = [
+          ["/#hero", "Início"],
           ["/#sobre", "Sobre mim"],
-          ["/#comoteajudo", "Como te ajudo"],
-          ["/#abordagem", "Como eu trabalho"],
+          ["/#comoteajudo", "Como te ajudo?"],
+          ["/#abordagem", "Abordagem"],
+          ["/#duvidas", "Dúvidas?"],
           ["/#palestras", "Palestras"],
-          ["/#duvidas", "Dúvidas"],
+          ["/#como-chegar", "Como chegar"],
+          ["/#contato", "Contato"],
           ["/blog.html", "Blog"],
-          ["/agendaonline.html", "Agenda online"]
-          // ["/depoimentos.html", "Avalie meu trabalho"] // oculto por enquanto (Nota Técnica CFP 1/2022); para voltar, apague as duas barras do início desta linha e coloque uma vírgula no fim da linha de cima
         ];
 
         container.innerHTML = `
@@ -113,7 +114,6 @@
                   </span>
                 </a>
                 <p class="footer-title">${title}</p>
-                <p class="footer-crp">William Pavan Brioli · Psicólogo · CRP 06/239913</p>
               </div>
 
               <div class="footer-col">
@@ -121,7 +121,7 @@
                 <ul class="contact-list">
                   <li><strong>Horário de Atendimento:</strong> ${hoursHTML}</li>
                   ${phoneBlock}
-                  <li><strong>Atendimento:</strong> presencial em Ilha Solteira (SP) e online para todo o Brasil</li>
+                  <li><strong>Atendimento:</strong> Presencial em Ilha Solteira (SP) e online para todo o Brasil e exterior</li>
                 </ul>
                 <p>
                   <a class="btn"
@@ -131,6 +131,7 @@
                      ${contactButtonText}
                   </a>
                 </p>
+
               </div>
 
               <div class="footer-col">
