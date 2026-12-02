@@ -115,6 +115,18 @@
 
 #articleContent strong { color: var(--ink); font-weight: 600; }
 
+#articleContent mark {
+  background: rgba(244, 196, 48, 0.38);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 3px;
+}
+
+#articleContent u {
+  text-decoration-color: var(--accent-dark);
+  text-underline-offset: 3px;
+}
+
 #articleContent a {
   color: var(--primary);
   text-decoration: underline;
