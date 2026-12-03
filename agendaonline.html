@@ -51,7 +51,10 @@
       var host = '';
       try { host = new URL(e.origin).hostname; } catch (x) { return; }
       if (!/(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(host)) return;
-      if (e.data.altura) f.style.height = Math.min(Math.max(+e.data.altura, 400), 4000) + 'px';
+      if (e.data.altura) {
+        var nova = Math.min(Math.max(+e.data.altura, 400), 4000);
+        if (Math.abs(nova - f.getBoundingClientRect().height) >= 4) f.style.height = nova + 'px';
+      }
       if (e.data.topo) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   </script>
