@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="siga-quadro" content="form">
+<title>Meus formulários</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  .aviso { padding: 32px 20px; max-width: 520px; margin: 0 auto; color: #333; line-height: 1.45; }
+</style>
+</head>
+<body data-ponte="https://script.google.com/macros/s/AKfycby3NjfRsIVXcmJjFujV4_IB5shNU5mzAWqGiV0LC68H8Kn9jTNSDdkPmqj-KEPn2Xzdjg/exec" data-param="form">
+<script>
+(function () {
+  window.addEventListener('hashchange', function () { location.reload(); });
+  var b = document.body;
+  var codigo = (location.hash || '').replace(/^#/, '');
+  if (!/^[0-9a-f]{24,64}$/.test(codigo)) {
+    var d = document.createElement('div');
+    d.className = 'aviso';
+    d.textContent = 'Este endereço precisa do link completo que você recebeu. Abra o link de novo, exatamente como foi enviado.';
+    b.appendChild(d);
+    return;
+  }
+  var base = b.getAttribute('data-ponte');
+  var f = document.createElement('iframe');
+  f.title = document.title;
+  f.setAttribute('referrerpolicy', 'no-referrer');
+  f.setAttribute('allow', 'clipboard-write');
+  f.src = base + (base.indexOf('?') >= 0 ? '&' : '?') + b.getAttribute('data-param') + '=' + codigo;
+  b.appendChild(f);
+})();
+</script>
+<noscript><div class="aviso">Ative o JavaScript do navegador para abrir esta página.</div></noscript>
+</body>
+</html>
