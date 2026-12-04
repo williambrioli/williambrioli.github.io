@@ -131,7 +131,7 @@
                      ${contactButtonText}
                   </a>
                 </p>
-
+                <p class="footer-social" style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px"><a href="https://www.instagram.com/williambrioli/" style="color:#fff;text-decoration:underline" target="_blank" rel="noopener noreferrer">Instagram</a></p>
               </div>
 
               <div class="footer-col">
