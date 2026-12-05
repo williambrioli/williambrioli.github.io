@@ -21,9 +21,6 @@
     html, body { overflow-x: clip; overflow-y: auto; }
     .agenda-card iframe { width: 100%; height: 900px; height: 85vh; min-height: 560px; border: none; border-radius: 16px; display: block; -webkit-overflow-scrolling: touch; scroll-margin-top: calc(var(--header-h, 72px) + 8px); }
     /* Celular e tablet: a agenda ocupa a tela e rola por dentro (é assim que o toque funciona em iframe no iOS). */
-    .agenda-aberta { display: none; text-align: center; margin: 10px 0 0; font-size: .95rem; }
-    .agenda-aberta a { font-weight: 600; text-decoration: underline; }
-    .agenda-toque .agenda-aberta { display: block; }
     .agenda-toque .agenda-card iframe { min-height: 320px; }
   </style>
 </head>
@@ -37,7 +34,6 @@
     </section>
     <div class="container section-card agenda-card">
       <iframe id="agendaFrame" src="https://script.google.com/macros/s/AKfycby3NjfRsIVXcmJjFujV4_IB5shNU5mzAWqGiV0LC68H8Kn9jTNSDdkPmqj-KEPn2Xzdjg/exec" title="Agendamento de sessão" scrolling="yes"></iframe>
-      <p class="agenda-aberta">Está difícil de rolar? <a href="https://script.google.com/macros/s/AKfycby3NjfRsIVXcmJjFujV4_IB5shNU5mzAWqGiV0LC68H8Kn9jTNSDdkPmqj-KEPn2Xzdjg/exec" target="_blank" rel="noopener">Abrir a agenda em tela cheia</a></p>
     </div>
   </main>
 
@@ -54,7 +50,7 @@
     document.addEventListener("DOMContentLoaded", carregarMenu);
     // A agenda avisa a altura do conteúdo para a página não ficar com duas barras de rolagem (computador).
     // Em celular/tablet (toque) ela NÃO cresce: ocupa a altura visível da tela e rola por dentro, o que funciona no
-    // iPhone (Safari) e no Android. A pessoa ainda tem o link "Abrir a agenda em tela cheia" como saída.
+    // iPhone (Safari) e no Android. (Não há link para abrir a agenda fora do site: ele mostraria a tarja do Google.)
     (function () {
       var f = document.getElementById('agendaFrame');
       var ua = navigator.userAgent || '';
