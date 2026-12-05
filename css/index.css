@@ -152,7 +152,7 @@
 .hero__arch::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   transform: translate(18px, -18px);
   border: 2px solid var(--accent);
   border-radius: 999px 999px 30px 30px;
@@ -160,7 +160,7 @@
 
 .hero__img {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   border-radius: 999px 999px 30px 30px;
   background-color: var(--primary-dark);
   background-size: cover !important;
@@ -682,7 +682,7 @@
 .cc-slide,
 .pc-slide {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   opacity: 0;
   transform: scale(1.03);
   transition: opacity .7s var(--ease), transform 1.2s var(--ease);

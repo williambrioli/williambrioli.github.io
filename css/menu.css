@@ -10,7 +10,7 @@ body { padding-top: var(--header-h, 72px); }
 
 header[data-menu] {
   position: fixed;
-  inset: 0 0 auto 0;
+  top: 0; right: 0; left: 0;
   z-index: 1200;
   height: var(--header-h, 72px);
   background: rgba(243, 246, 244, 0.82);
