@@ -17,7 +17,10 @@
   <meta name="description" content="Agende sua consulta com William Pavan Brioli, psicólogo (CRP 06/239913). Escolha o horário e a modalidade de atendimento.">
   <style>
     .agenda-card { margin: 40px auto; padding: 0; }
-    .agenda-card iframe { width: 100%; height: 900px; border: none; border-radius: 16px; display: block; }
+    /* iPhone/Safari: sem "overflow-x: hidden" no body (trava a rolagem vertical) e com altura que cabe na tela
+       caso o aviso de altura da agenda não chegue; aí a agenda rola por dentro, o que funciona no toque. */
+    html, body { overflow-x: clip; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .agenda-card iframe { width: 100%; height: 900px; height: 85vh; height: 85dvh; min-height: 620px; border: none; border-radius: 16px; display: block; -webkit-overflow-scrolling: touch; }
   </style>
 </head>
 <body>
@@ -29,7 +32,7 @@
       </div>
     </section>
     <div class="container section-card agenda-card">
-      <iframe id="agendaFrame" src="https://script.google.com/macros/s/AKfycby3NjfRsIVXcmJjFujV4_IB5shNU5mzAWqGiV0LC68H8Kn9jTNSDdkPmqj-KEPn2Xzdjg/exec" title="Agendamento de sessão" loading="lazy"></iframe>
+      <iframe id="agendaFrame" src="https://script.google.com/macros/s/AKfycby3NjfRsIVXcmJjFujV4_IB5shNU5mzAWqGiV0LC68H8Kn9jTNSDdkPmqj-KEPn2Xzdjg/exec" title="Agendamento de sessão" scrolling="yes"></iframe>
     </div>
   </main>
 
