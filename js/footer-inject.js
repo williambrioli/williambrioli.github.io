@@ -131,7 +131,7 @@
                      ${contactButtonText}
                   </a>
                 </p>
-                <p class="footer-social" style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px"><a href="https://www.instagram.com/williambrioli/" style="color:#fff;text-decoration:underline" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+                <p class="footer-social" style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px"><a href="https://www.instagram.com/williambrioli/" style="color:#fff;text-decoration:underline;display:inline-flex;align-items:center;gap:7px" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>Instagram</a></p>
               </div>
 
               <div class="footer-col">
