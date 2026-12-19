@@ -74,6 +74,8 @@
         var host = '';
         try { host = new URL(e.origin).hostname; } catch (x) { return; }
         if (!/(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(host)) return;
+        // Pedido enviado: abre a página de obrigado do próprio site (fora do quadro da agenda).
+        if (e.data.pedido === 'enviado') { window.location.href = '/obrigado.html'; return; }
         if (e.data.altura && !toque) {
           var nova = Math.min(Math.max(+e.data.altura, 400), 4000);
           if (Math.abs(nova - f.getBoundingClientRect().height) >= 4) f.style.height = nova + 'px';

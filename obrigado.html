@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16.png">
+  <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/img/favicon/site.webmanifest">
+  <meta name="theme-color" content="#F3F6F4">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/whatsapp-fab.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <title>Pedido recebido | William Pavan Brioli – Psicólogo – CRP 06/239913</title>
+  <meta name="description" content="Seu pedido de horário foi recebido.">
+
+  <style>
+    .obrigado-card { margin: 40px auto; max-width: 720px; text-align: center; }
+    .obrigado-card p { margin: 0 0 14px; }
+    .obrigado-acoes { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <h1>Pedido recebido</h1>
+        <p>Obrigado! Seu pedido de horário chegou até William Brioli.</p>
+      </div>
+    </section>
+    <div class="container section-card obrigado-card">
+      <p>O horário só fica reservado depois que o pedido for aceito. Quando isso acontecer, você recebe a confirmação por e-mail.</p>
+      <p>Se o e-mail não chegar em alguns instantes, olhe também a caixa de spam.</p>
+      <div class="obrigado-acoes">
+        <a class="btn" href="/">Voltar ao início</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contato" class="site-footer">
+    <div class="container section-card" id="footerContainer"></div>
+  </footer>
+
+  <script src="/js/site-data.js"></script>
+  <script src="/js/config-whatsapp.js"></script>
+  <script src="/js/load-whatsapp.js"></script>
+  <script src="/js/menu.js"></script>
+  <script src="/js/footer-inject.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", carregarMenu);
+  </script>
+</body>
+</html>
